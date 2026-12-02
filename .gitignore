@@ -1,0 +1,7 @@
+# vídeos originais das referências (190 MB); a versão leve fica em referencias/mural
+referencias/videos/
+.firecrawl/
+
+# fora do repositório público: material de pesquisa de terceiros e questionário interno
+referencias/
+docs/questionario.html
