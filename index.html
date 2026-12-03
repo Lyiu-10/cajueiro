@@ -21,6 +21,7 @@
 @font-face{font-family:"Aharoni CLM";src:url(fontes/aharoni-clm-book.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0000-002F,U+003A-00FF,U+2013-2026}
 /* os números da Aharoni CLM vêm de outra fonte, menores e mais grossos; os da Didact Gothic (OFL) têm o mesmo desenho geométrico */
 @font-face{font-family:"Aharoni CLM";src:url(fontes/didact-gothic-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0030-0039}
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 :root{color-scheme:light;--bg:#fff;--ink:#2E1D12;--suave:#6E5848;--casca:#6B4226;--caju:#D74711;--ease:cubic-bezier(.22,.61,.36,1);--disp:"Caju","Aharoni CLM",sans-serif;--texto:"Aharoni CLM","Century Gothic",sans-serif;--sombra:0 1px 2px rgba(46,29,18,.22),0 14px 24px -12px rgba(46,29,18,.4)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
@@ -92,11 +93,10 @@ img{display:block;max-width:100%;height:auto}
 
 .d-fundo{position:absolute;inset:5vh 0 15vh;background:#FCE9D9;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;pointer-events:none}
 .d-centro{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:1vh}
-.d-3d{perspective:1600px}
-.giro{position:relative;height:52vh;aspect-ratio:556/900;transform-style:preserve-3d}
-/* a bolsa em fatias: cada uma é o mesmo desenho num Z diferente; as de fora só têm o corpo, então a alça fica fina e o corpo, gordo */
-.cam{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.lado{position:absolute;top:0;left:50%;height:100%;overflow:visible}
+.giro{position:relative;height:62vh;aspect-ratio:612/1234}
+/* a bolsa em 3D é desenhada em WebGL (bolsa3d.js); o CSS só entrega o ângulo em --ang */
+.giro canvas,.giro img{position:absolute;inset:0;width:100%;height:100%}
+.giro img{object-fit:contain}
 .sombra{width:52%;height:16px;margin:.5vh auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(46,29,18,.22),transparent)}
 .d-info{text-align:center;max-width:26em}
 .d-info p{margin:0}
@@ -113,7 +113,7 @@ img{display:block;max-width:100%;height:auto}
 .l{display:inline-block;transition:translate .35s var(--ease)}
 .obrigado .l:hover{translate:0 -.08em}
 .e-insta{display:flex;align-items:center;justify-content:center;gap:min(3vw,4.5vh);margin-top:min(3.5vw,5vh);text-align:left}
-.e-qr{display:block;flex:none;width:min(30vh,21vw);border-radius:14px;transition:scale .3s var(--ease)}
+.e-qr{display:block;flex:none;width:min(35vh,24vw);border-radius:14px;transition:scale .3s var(--ease)}
 .e-qr img{width:100%}
 .e-qr:hover{scale:1.03}
 .e-qr:focus-visible,.e-arroba:focus-visible{outline:2px solid var(--caju);outline-offset:4px}
@@ -200,7 +200,7 @@ html:not(.pronto) #inicio .canto use{opacity:0}
 @keyframes fundo{from{opacity:0;transform:scale(1.14)}35%{opacity:1}to{transform:scale(.96)}}
 @keyframes surge{from{opacity:0;transform:scale(.85)}}
 @keyframes etiqueta{from{opacity:0;transform:translateY(-4vh) rotate(-9deg)}}
-@keyframes gira{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes gira{from{--ang:0deg}to{--ang:360deg}}
 @keyframes sombra{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.4)}}
 </style>
 </head>
@@ -418,6 +418,7 @@ html:not(.pronto) #inicio .canto use{opacity:0}
 </main>
 
 <script src="vendor/lenis-1.3.27.min.js"></script>
+<script src="bolsa3d.js"></script>
 <script>
 {
   // fotos do processo, na ordem em que aconteceram; l, t e w em % do mural
@@ -435,62 +436,6 @@ html:not(.pronto) #inicio .canto use{opacity:0}
     const ini = i * 6.6;
     return `<figure class="foto" style="left:${l}%;top:${t}%;width:${lw}%;--r:${r}deg;animation-range:contain ${ini}% contain ${ini + 14}%"><img src="img/${n}.jpg" width="${w}" height="${h}" alt="${alt}" decoding="async"></figure>`;
   }).join("");
-
-  // bolsa em 3D a partir da foto: N fatias da foto recortada ao longo do Z. As de fora perdem a alça e as pontas de baixo,
-  // então o corpo fica gordo e arredondado e a alça, fina. Cada fatia só mostra a foto na faixa em que fica na frente;
-  // por dentro é a mesma bolsa desfocada (cor média), para o perfil não virar riscos. A lateral segue a mesma regra.
-  {
-    const W = 556, H = 900;              // tamanho da foto recortada (img/bolsa-foto.png)
-    const U = 52 / H;                    // vh por px da foto (.giro tem 52vh de altura)
-    const T = 120, t = 36, N = 31;       // espessura do corpo e da alça, em px da foto; número de fatias
-    const ALCA = 300, CORPO = 705, ROUND = 50;   // onde o corpo começa a abrir, onde termina, quanto arredonda embaixo
-    const fatia = a => (a <= t / 2 ? 0 : (a - t / 2) / (T / 2 - t / 2));
-    const zk = k => -T / 2 + k * T / (N - 1);
-    const topoDe = k => { const a = Math.abs(zk(k)); return a <= t / 2 ? -20 : ALCA + 150 * fatia(a) ** 1.6; };
-    const img = (arq, extra = "") => `<image href="img/${arq}" width="${W}" height="${H}" ${extra}/>`;
-    let h = "";
-    for (let k = 0; k < N; k++) {
-      const z = zk(k), a = Math.abs(z), f = fatia(a);
-      const topo = topoDe(k);
-      const meio = k === (N - 1) / 2;    // só a fatia do meio leva a alça de amarrar que fica pendurada
-      const fundo = meio ? H + 20 : a <= t / 2 ? CORPO : CORPO - ROUND * f * f;
-      const fora = z > 0 ? k + 1 : k - 1;
-      const ate = fora < 0 || fora >= N ? H + 20 : topoDe(fora);
-      const faixas = [];
-      if (ate - topo > 1) faixas.push([topo - 12, ate + 12]);
-      // embaixo o corpo arredonda: a faixa entre o fim da fatia de fora e o fim desta também fica na frente
-      const fundoDe = j => { const aj = Math.abs(zk(j)); return aj <= t / 2 ? CORPO : CORPO - ROUND * fatia(aj) ** 2; };
-      const fimFora = fora < 0 || fora >= N ? null : fundoDe(fora);
-      if (!meio && fimFora !== null && fundoDe(k) - fimFora > 0.5) faixas.push([fimFora - 12, fundoDe(k) + 12]);
-      if (meio) faixas.push([CORPO - 60, H + 20]);
-      const det = faixas.length ? `<clipPath id="fb${k}">${faixas.map(([y0, y1]) => `<rect x="-20" y="${y0.toFixed(1)}" width="${W + 40}" height="${(y1 - y0).toFixed(1)}"/>`).join("")}</clipPath>` : "";
-      const o = y => Math.min(1, Math.max(0, y / H)).toFixed(4);   // corte com borda macia de 10 px
-      const grad = `<stop offset="${o(topo - 10)}" stop-color="#fff" stop-opacity="${topo < 0 ? 1 : 0}"/><stop offset="${o(topo + 10)}" stop-color="#fff"/><stop offset="${o(fundo - 10)}" stop-color="#fff"/><stop offset="${o(fundo + 10)}" stop-color="#fff" stop-opacity="${fundo > H ? 1 : 0}"/>`;
-      h += `<svg class="cam" viewBox="0 0 ${W} ${H}" style="transform:translateZ(${(z * U).toFixed(3)}vh)"><defs><linearGradient id="fg${k}" x1="0" y1="0" x2="0" y2="${H}" gradientUnits="userSpaceOnUse">${grad}</linearGradient><mask id="fm${k}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${W + 40}" height="${H + 40}"><rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="url(#fg${k})"/></mask>${det}</defs><g mask="url(#fm${k})">${img("bolsa-miolo.png")}${det ? img("bolsa-foto.png", `clip-path="url(#fb${k})"`) : ""}${img("bolsa-sombra.png", `opacity="${(0.22 * (1 - a / (T / 2))).toFixed(3)}"`)}</g></svg>`;
-    }
-    const meia = y => {
-      if (y < ALCA) return (t / 2) * Math.min(1, Math.sqrt(Math.max(0, y - 8) / 16));
-      const f = Math.min(1, ((y - ALCA) / 150) ** (1 / 1.6), Math.sqrt(Math.max(0, CORPO - y) / ROUND));
-      return t / 2 + f * (T / 2 - t / 2);
-    };
-    const contorno = (y0, y1) => {
-      const ys = [];
-      for (let y = y0; y <= y1; y += 5) ys.push(y);
-      return "M" + ys.map(y => `${meia(y).toFixed(1)},${y}`).join(" L") + " L" + ys.reverse().map(y => `${(-meia(y)).toFixed(1)},${y}`).join(" L") + "Z";
-    };
-    const L = T + 10;
-    const lado = (d, cor, tf, extra = "", origem = "50% 50%") => `<svg class="lado" viewBox="${-L / 2} 0 ${L} ${H}" style="width:${(L * U).toFixed(3)}vh;margin-left:${(-L * U / 2).toFixed(3)}vh;transform-origin:${origem};transform:${tf}"><path d="${d}" fill="url(#${cor})"/><path d="${d}" fill="url(#trama)"/>${extra}</svg>`;
-    h += `<svg class="defs"><defs><linearGradient id="ladoVerde"><stop offset="0" stop-color="#173F20"/><stop offset=".5" stop-color="#2A6233"/><stop offset="1" stop-color="#173F20"/></linearGradient><linearGradient id="ladoFerrugem"><stop offset="0" stop-color="#6E2F14"/><stop offset=".5" stop-color="#B0552A"/><stop offset="1" stop-color="#6E2F14"/></linearGradient></defs></svg>`;
-    // no meio: o topo da alça e o corpo (no vão da alça não há nada no centro); os braços da alça ganham lateral própria, inclinada como na foto
-    const centro = contorno(10, 80), corpo = contorno(375, CORPO);
-    const rede = [430, 500, 570, 640].map(y => `M${(-meia(y)).toFixed(1)},${y} Q0,${y + 14} ${meia(y).toFixed(1)},${y}`).join(" ");
-    const braco = contorno(82, 332), origem = `50% ${(207 / H * 100).toFixed(2)}%`;
-    const braço = (x, ang) => lado(braco, "ladoFerrugem", `translateX(${((x - W / 2) * U).toFixed(3)}vh) rotateZ(${ang}deg) rotateY(90deg)`, "", origem);
-    h += lado(centro, "ladoFerrugem", "rotateY(90deg)")
-       + lado(corpo, "ladoVerde", "rotateY(90deg)", `<path d="${rede}" fill="none" stroke="#A44F26" stroke-width="7" stroke-linecap="round"/><path d="M-4,${CORPO - 10} C-6,760 -2,820 -8,880" fill="none" stroke="#1F5A2C" stroke-width="12" stroke-linecap="round"/>`)
-       + braço(175, 18.4) + braço(392, -19.7);
-    document.getElementById("giro").innerHTML = h;
-  }
 
   document.getElementById("obrigado-txt").innerHTML = [..."Obrigado"].map((c, i) =>
     `<span class="l" aria-hidden="true" style="animation-range:entry ${25 + i * 5}% cover ${48 + i * 2}%">${c}</span>`).join("");
