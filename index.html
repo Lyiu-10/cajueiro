@@ -3,28 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prévia da Bolsa Caju</title>
+<title>Caju, bolsa de ombro inspirada no Cajueiro de Pirangi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -105 80 110'%3E%3Cpath d='M0,0 C18,-10 34,-45 30,-75 C27,-95 12,-102 0,-100 C-12,-102 -27,-95 -30,-75 C-34,-45 -18,-10 0,0Z' fill='%2356843A'/%3E%3C/svg%3E">
 <link rel="preload" href="fontes/young-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/logo-0.png" as="image">
 <style>
 /* VOICE   ocasião: apresentação calma de uma peça artesanal; muito branco, uma coisa por tela
-   IDEA    um passeio pelo cajueiro: abre e fecha com galhos nas quinas, como folha de herbário; etiqueta de costura no fim
-   PICTURE a bolsa em forma de caju, primeiro pendurada no galho como fruta, depois girando sozinha
-   COLOUR  branco puro; tinta marrom de casca; verde de folha; laranja de caju como destaque
-   TYPE    Young Serif no nome (até chegar a fonte dela) + Literata no texto, as duas servidas pelo próprio site
+   IDEA    um passeio pelo cajueiro, na ordem da apresentação: o cajueiro, a ideia, o processo e a bolsa
+   PICTURE fotos reais pequenas e espalhadas, com o mesmo tratamento quente; a bolsa pendurada no galho como fruta
+   COLOUR  branco puro; tinta marrom de casca; verde do tecido; laranja da logo como destaque
+   TYPE    logo do grupo no nome; Young Serif nos títulos e Literata no texto, servidas pelo próprio site
    LAYOUT  só desktop: cada cena fica presa na tela enquanto o scroll monta; figura no centro, texto nas laterais */
 @font-face{font-family:"Young Serif";src:url(fontes/young-serif.woff2) format("woff2");font-weight:400;font-display:block}
 @font-face{font-family:"Literata";src:url(fontes/literata.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:light;--bg:#fff;--ink:#2E1D12;--suave:#6E5848;--casca:#6B4226;--caju:#D4601C;--ease:cubic-bezier(.22,.61,.36,1);--disp:"Young Serif",Georgia,serif}
+:root{color-scheme:light;--bg:#fff;--ink:#2E1D12;--suave:#6E5848;--casca:#6B4226;--caju:#D74711;--ease:cubic-bezier(.22,.61,.36,1);--disp:"Young Serif",Georgia,serif;--sombra:0 1px 2px rgba(46,29,18,.22),0 14px 24px -12px rgba(46,29,18,.4)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 html.lenis,html.lenis body{height:auto}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(16px,1.2vw,19px)/1.62 "Literata",Georgia,serif;overflow-x:clip}
 ::selection{background:#F6D3B4;color:var(--ink)}
-h1,h2,.lead,.d-nome,.obrigado{font-family:var(--disp);font-weight:400;letter-spacing:-.015em;margin:0}
+h1,h2,.lead,.obrigado{font-family:var(--disp);font-weight:400;letter-spacing:-.015em;margin:0}
 h2{font-size:clamp(22px,1.75vw,29px);line-height:1.1;margin-bottom:.5em;color:var(--casca)}
 p{margin:0 0 1em}
+img{display:block;max-width:100%;height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .defs{position:absolute;width:0;height:0;overflow:hidden}
 .palco{position:relative;min-height:100vh;overflow:hidden}
 
@@ -44,9 +47,10 @@ p{margin:0 0 1em}
 .br svg{transform:scale(-1) rotate(-2deg)}
 
 .a-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:6vw;padding:0 7vw;align-items:center}
-.nome{font-size:10vw;line-height:1;color:var(--caju);text-align:center;clip-path:inset(-.6em -.3em -.32em -.3em)}
-.l{display:inline-block;transition:translate .35s var(--ease)}
-.nome .l:hover{translate:0 -.08em}
+.nome{position:relative;height:58vh;aspect-ratio:1029/1325;justify-self:center}
+.p{position:absolute;overflow:clip}
+.p img{width:100%;height:100%;transition:translate .35s var(--ease)}
+.p:hover img{translate:0 -5%}
 .a-texto{max-width:32em}
 .lead{font-size:clamp(26px,2.2vw,36px);line-height:1.15;margin-bottom:.7em}
 .dica{display:none;position:absolute;left:50%;bottom:5vh;translate:-50% 0;width:20px}
@@ -59,25 +63,39 @@ p{margin:0 0 1em}
 .traco{fill:none;stroke:#6B4226;stroke-linecap:round;stroke-dasharray:1}
 .pend{transform-box:fill-box;transform-origin:50% 0}
 
+.k-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr minmax(0,28vw) 1fr;gap:5vw;padding:0 6vw;align-items:center}
+.k-fotos{position:relative;height:66vh}
+.k-foto{position:absolute;margin:0;rotate:var(--r);box-shadow:var(--sombra)}
+.k-foto img{width:100%}
+.aereo{left:0;top:4%;width:64%;--r:-3deg}
+.placa{right:0;bottom:3%;width:40%;--r:4deg}
+
+.m-grid{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,40vw) minmax(0,19vw) minmax(0,15vw);gap:4.5vw;padding:0 6vw;align-items:center;justify-content:center}
+.m-grid figure{margin:0}
+.m-grid img{width:100%;mix-blend-mode:multiply}
+.m-grid figcaption{margin-top:.9em;font-size:14px;color:var(--suave)}
+.m-desenho figcaption{text-align:center}
+
 .c-grid{position:absolute;inset:0;display:grid;grid-template-columns:21vw 1fr 21vw;grid-template-rows:1fr 1fr;gap:4.5vw;padding:9vh 5vw}
 .c-mural{grid-column:2;grid-row:1/3;position:relative}
 .c1{grid-area:1/1;align-self:start}
 .c2{grid-area:1/3;align-self:start}
 .c3{grid-area:2/1;align-self:end}
 .c4{grid-area:2/3;align-self:end}
-.foto{position:absolute;margin:0;transform:rotate(var(--r));background-color:var(--c);background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5px),repeating-linear-gradient(-45deg,rgba(46,29,18,.06) 0 1px,transparent 1px 5px);box-shadow:0 1px 2px rgba(46,29,18,.22),0 14px 24px -12px rgba(46,29,18,.4)}
+.foto{position:absolute;margin:0;transform:rotate(var(--r));box-shadow:var(--sombra)}
+.foto img{width:100%}
 
-.d-fundo{position:absolute;inset:0;display:grid;place-items:center;margin:0;padding-bottom:12vh;font:400 34vw/1 var(--disp);letter-spacing:-.03em;color:#FCE9D9;pointer-events:none}
+.d-fundo{position:absolute;inset:5vh 0 15vh;background:#FCE9D9;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;pointer-events:none}
 .d-centro{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:1vh}
 .d-3d{perspective:1600px}
-.giro{position:relative;height:56vh;aspect-ratio:220/340;transform-style:preserve-3d}
+.giro{position:relative;height:56vh;aspect-ratio:220/300;transform-style:preserve-3d}
 .face{position:absolute;inset:0;width:100%;height:100%;overflow:visible;backface-visibility:hidden;transform:translateZ(2vh)}
 .verso{transform:rotateY(180deg) translateZ(2vh)}
-.lado{position:absolute;left:50%;top:35%;width:4vh;height:51%;margin-left:-2vh;border-radius:50%/18%;background:linear-gradient(90deg,#B9541D,#E07030 50%,#B9541D);transform:rotateY(90deg)}
+.lado{position:absolute;left:50%;top:49%;width:4vh;height:33%;margin-left:-2vh;border-radius:50%/14%;background:linear-gradient(90deg,#24502B,#3B7543 50%,#24502B);transform:rotateY(90deg)}
 .sombra{width:52%;height:16px;margin:.5vh auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(46,29,18,.22),transparent)}
 .d-info{text-align:center}
 .d-info p{margin:0}
-.d-nome{font-size:clamp(30px,2.6vw,42px);line-height:1.1;color:var(--caju);margin-bottom:.2em}
+.d-logo{height:9vh;width:auto;margin:0 auto 1vh}
 .etiqueta{position:absolute;right:8vw;bottom:13vh;padding:16px 24px 16px 34px;background:#F5EBDD;font-size:15px;line-height:1.75;rotate:3deg;box-shadow:0 1px 2px rgba(46,29,18,.2),0 10px 18px -10px rgba(46,29,18,.35)}
 .etiqueta::before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(107,66,38,.45);pointer-events:none}
 .etiqueta::after{content:"";position:absolute;left:12px;top:50%;width:9px;height:9px;translate:0 -50%;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px rgba(107,66,38,.55)}
@@ -86,6 +104,8 @@ p{margin:0 0 1em}
 .fim{position:relative;height:100vh;overflow:hidden;display:grid;place-items:center}
 .e-centro{text-align:center}
 .obrigado{font-size:13vw;line-height:1;color:var(--caju);clip-path:inset(-.6em -.3em -.32em -.3em)}
+.l{display:inline-block;transition:translate .35s var(--ease)}
+.obrigado .l:hover{translate:0 -.08em}
 .e-sub{color:var(--suave);margin:5vh 0 0}
 .topo{width:48px;height:48px;margin:4vh auto 0;border-radius:50%;border:1.5px solid var(--casca);background:#fff;color:var(--casca);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
 .topo:hover{background:var(--casca);color:#fff}
@@ -94,9 +114,9 @@ p{margin:0 0 1em}
 .nota{position:absolute;bottom:3vh;left:0;right:0;margin:0;text-align:center;font-size:13px;color:var(--suave)}
 
 @media (prefers-reduced-motion: no-preference){
-html:not(.pronto) .nome .l{transform:translateY(1.45em)}
+html:not(.pronto) .nome img{transform:translateY(105%)}
 html:not(.pronto) #inicio .canto use{opacity:0}
-.pronto .nome .l{animation:letra 1.3s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.15s + var(--i) * .09s)}
+.pronto .nome img{animation:peca 1.3s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(.15s + var(--i) * .1s)}
 .pronto #inicio .canto use{transform-box:view-box;transform-origin:0 0;animation:brota 1.4s var(--ease) both}
 .gal{animation:balanca 6s ease-in-out infinite alternate}
 .tr .gal{animation-delay:-2s}
@@ -108,17 +128,18 @@ html:not(.pronto) #inicio .canto use{opacity:0}
 @media (prefers-reduced-motion: no-preference){
 .cena{view-timeline:--cena block}
 #inicio{height:260vh}
-#porque{height:240vh}
-#processo{height:300vh}
-#bolsa{height:300vh}
+#cajueiro,#conceito,#criativo{height:240vh}
+#processo,#bolsa{height:300vh}
 .cena>.palco{position:sticky;top:0;height:100vh}
-.canto,.nome,.a-texto>*,.dica,.traco,.folhas-g,.pend,.b-txt,.foto,.c-txt,.d-fundo,.d-3d,.giro,.sombra,.d-info,.etiqueta,.obrigado .l,.e-sub,.topo{animation-duration:auto;animation-fill-mode:both;animation-timing-function:var(--ease);animation-timeline:--cena}
+.canto,.nome,.a-texto>*,.dica,.traco,.folhas-g,.pend,.b-txt,.k-foto,.m-grid img,.m-txt,.m-grid figcaption,.foto,.c-txt,.d-fundo,.d-3d,.giro,.sombra,.d-info,.etiqueta,.obrigado .l,.e-sub,.topo{animation-duration:auto;animation-fill-mode:both;animation-timing-function:var(--ease);animation-timeline:--cena}
 #inicio .canto{animation-name:recua;animation-range:contain 0% contain 30%}
 .nome{animation-name:nome;animation-range:contain 0% contain 34%}
 .a-texto>:nth-child(1){animation-name:revela;animation-range:contain 24% contain 40%}
 .a-texto>:nth-child(2){animation-name:revela;animation-range:contain 31% contain 47%}
 .a-texto>:nth-child(3){animation-name:revela;animation-range:contain 38% contain 54%}
 .dica{display:block;animation-name:folhaCai;animation-timing-function:ease-in;animation-range:contain 0% contain 9%}
+.aereo{animation-name:assenta;animation-range:entry 50% contain 18%}
+.placa{animation-name:assenta;animation-range:contain 6% contain 28%}
 .traco{animation-name:desenha;animation-range:entry 55% contain 22%}
 .folhas-g{animation-name:aparece;animation-range:contain 8% contain 26%}
 .p1{animation-name:pendura;animation-range:contain 12% contain 34%}
@@ -126,6 +147,10 @@ html:not(.pronto) #inicio .canto use{opacity:0}
 .p3{animation-name:pendura;animation-range:contain 24% contain 46%}
 .esq{animation-name:revela;animation-range:contain 30% contain 46%}
 .dir{animation-name:revela;animation-range:contain 38% contain 54%}
+.m-board img{animation-name:varre;animation-range:entry 50% contain 24%}
+.m-txt{animation-name:revela;animation-range:contain 18% contain 34%}
+.m-desenho img{animation-name:desce;animation-timing-function:cubic-bezier(.45,.05,.55,.95);animation-range:contain 26% contain 52%}
+.m-grid figcaption{animation-name:aparece;animation-range:contain 40% contain 54%}
 .foto{animation-name:cai}
 .c1{animation-name:revela;animation-range:contain 2% contain 16%}
 .c2{animation-name:revela;animation-range:contain 8% contain 22%}
@@ -144,7 +169,8 @@ html:not(.pronto) #inicio .canto use{opacity:0}
 }}
 @keyframes recua{to{transform:translate(calc(var(--dx) * .5),calc(var(--dy) * .5))}}
 @keyframes entra{from{transform:translate(var(--dx),var(--dy));opacity:0}}
-@keyframes nome{from{transform:translateX(23vw) scale(1.7)}}
+@keyframes nome{from{transform:translateX(23vw) scale(1.25)}}
+@keyframes peca{from{transform:translateY(105%) rotate(5deg)}}
 @keyframes letra{from{transform:translateY(1.45em) rotate(6deg)}}
 @keyframes revela{from{clip-path:inset(100% 0 0 0);transform:translateY(.8em)}to{clip-path:inset(-.3em -.3em -.4em -.3em)}}
 @keyframes brota{from{opacity:0;transform:scale(.5) rotate(-12deg)}}
@@ -152,8 +178,11 @@ html:not(.pronto) #inicio .canto use{opacity:0}
 @keyframes balanca{from{rotate:-1.2deg}to{rotate:1.5deg}}
 @keyframes balancaFolha{from{rotate:-14deg;translate:0 -2px}to{rotate:10deg;translate:0 3px}}
 @keyframes folhaCai{to{transform:translate(5vw,24vh) rotate(150deg);opacity:0}}
+@keyframes assenta{from{opacity:0;transform:translateY(14vh) rotate(calc(var(--r) * -2)) scale(.94)}40%{opacity:1}}
 @keyframes desenha{from{stroke-dashoffset:1}}
 @keyframes pendura{0%{opacity:0;transform:translateY(-80px) rotate(-14deg)}45%{opacity:1}65%{transform:rotate(6deg)}85%{transform:rotate(-2deg)}100%{transform:none}}
+@keyframes varre{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes desce{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @keyframes cai{0%{opacity:0;transform:translateY(70vh) rotate(calc(var(--r) * -3))}30%{opacity:1}}
 @keyframes fundo{from{opacity:0;transform:scale(1.14)}35%{opacity:1}to{transform:scale(.96)}}
 @keyframes surge{from{opacity:0;transform:scale(.85)}}
@@ -166,9 +195,12 @@ html:not(.pronto) #inicio .canto use{opacity:0}
 <svg class="defs" aria-hidden="true">
   <defs>
     <pattern id="trama" width="5" height="5" patternUnits="userSpaceOnUse">
-      <path d="M0,5 L5,0" stroke="#000" stroke-opacity=".07" stroke-width="1"/>
-      <path d="M0,0 L5,5" stroke="#fff" stroke-opacity=".08" stroke-width="1"/>
+      <path d="M0,5 L5,0" stroke="#000" stroke-opacity=".08" stroke-width="1"/>
+      <path d="M0,0 L5,5" stroke="#fff" stroke-opacity=".07" stroke-width="1"/>
     </pattern>
+    <clipPath id="recorte">
+      <path clip-rule="evenodd" d="M100,6 C142,6 162,52 168,108 C171,136 186,166 189,194 C192,224 158,240 100,240 C42,240 8,224 11,194 C14,166 29,136 32,108 C38,52 58,6 100,6Z M100,30 C126,30 137,72 139,114 C127,126 113,131 100,131 C87,131 73,126 61,114 C63,72 74,30 100,30Z"/>
+    </clipPath>
     <g id="folha">
       <path d="M0,0 C18,-10 34,-45 30,-75 C27,-95 12,-102 0,-100 C-12,-102 -27,-95 -30,-75 C-34,-45 -18,-10 0,0Z" fill="currentColor"/>
       <path d="M0,0 C18,-10 34,-45 30,-75 C27,-95 12,-102 0,-100Z" fill="#000" opacity=".14"/>
@@ -180,6 +212,7 @@ html:not(.pronto) #inicio .canto use{opacity:0}
       <path d="M100,40 C150,38 176,62 172,110 C168,160 140,205 110,212 C104,213 100,213 100,213 C130,190 150,150 148,110 C146,70 130,48 100,40Z" fill="#C0532A" opacity=".45"/>
       <path d="M86,206 C76,220 82,244 100,246 C118,248 128,232 120,220 C113,228 105,228 101,220 C98,213 94,206 86,206Z" fill="#8C6A4C"/>
     </g>
+    <path id="gota" d="M0,-10 C6,-3 7,4 0,8 C-7,4 -6,-3 0,-10Z" fill="#E8862E"/>
     <g id="ramo">
       <path d="M-20,-20 C40,30 90,60 150,135 C165,155 175,170 185,180" fill="none" stroke="#6B4226" stroke-width="7" stroke-linecap="round"/>
       <use href="#folha" transform="translate(30,18) rotate(70) scale(1.25)" color="#3E6B2C"/>
@@ -198,25 +231,23 @@ html:not(.pronto) #inicio .canto use{opacity:0}
       <use href="#folha" transform="translate(104,52) rotate(72) scale(.95)" color="#56843A"/>
       <use href="#folha" transform="translate(176,104) rotate(140) scale(.7)" color="#A4532C"/>
     </g>
-    <g id="corpo">
-      <path d="M40,74 C30,-75 170,-75 160,74" fill="none" stroke="#6B4226" stroke-width="9" stroke-linecap="round"/>
-      <path d="M40,74 C30,-75 170,-75 160,74" fill="none" stroke="#E9C9A0" stroke-width="1.5" stroke-dasharray="5 5"/>
-      <rect x="34" y="64" width="12" height="15" rx="4" fill="none" stroke="#B08A57" stroke-width="3"/>
-      <rect x="154" y="64" width="12" height="15" rx="4" fill="none" stroke="#B08A57" stroke-width="3"/>
-      <path d="M100,40 C150,38 176,62 172,110 C168,160 140,205 110,212 C104,213 96,213 90,212 C60,205 32,160 28,110 C24,62 50,38 100,40Z" fill="currentColor"/>
-      <path d="M100,40 C150,38 176,62 172,110 C168,160 140,205 110,212 C104,213 96,213 90,212 C60,205 32,160 28,110 C24,62 50,38 100,40Z" fill="url(#trama)"/>
-      <path d="M100,40 C150,38 176,62 172,110 C168,160 140,205 110,212 C104,213 100,213 100,213 C130,190 150,150 148,110 C146,70 130,48 100,40Z" fill="#3A1F0E" opacity=".12"/>
-      <path d="M100,48 C144,46 166,68 163,110 C160,154 135,196 109,203 C104,204 96,204 91,203 C65,196 40,154 37,110 C34,68 56,46 100,48Z" fill="none" stroke="#FBE7D2" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="4 4"/>
-      <path d="M86,206 C76,220 82,244 100,246 C118,248 128,232 120,220 C113,228 105,228 101,220 C98,213 94,206 86,206Z" fill="#8C6A4C"/>
-    </g>
-    <g id="aba">
-      <path d="M30,96 C26,64 52,40 100,40 C148,40 174,64 170,96 C140,124 60,124 30,96Z" fill="#3A1F0E" opacity=".1"/>
-      <path d="M30,96 C60,124 140,124 170,96" fill="none" stroke="#3A1F0E" stroke-opacity=".22" stroke-width="2"/>
-      <path d="M38,92 C66,114 134,114 162,92" fill="none" stroke="#FBE7D2" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="4 4"/>
-    </g>
-    <g id="verso">
-      <path d="M58,118 H142 V168 C142,178 132,186 120,186 H80 C68,186 58,178 58,168Z" fill="none" stroke="#FBE7D2" stroke-opacity=".6" stroke-width="1.5" stroke-dasharray="4 4"/>
-      <use href="#folha" transform="translate(100,168) scale(.32)" color="#FBE7D2" opacity=".5"/>
+    <!-- a bolsa: tecido verde, rede de crochê marrom e cajus laranja, como no protótipo desenhado -->
+    <g id="bolsa-arte">
+      <path d="M36,226 C33,244 30,258 27,272 M58,232 C57,250 55,262 52,280 M84,236 C84,252 82,266 80,276 M112,236 C114,252 114,266 116,280 M138,234 C141,250 143,262 146,272 M162,228 C166,244 170,256 174,266" fill="none" stroke="#4A2A14" stroke-width="1.6" stroke-linecap="round"/>
+      <path fill-rule="evenodd" fill="currentColor" d="M100,6 C142,6 162,52 168,108 C171,136 186,166 189,194 C192,224 158,240 100,240 C42,240 8,224 11,194 C14,166 29,136 32,108 C38,52 58,6 100,6Z M100,30 C126,30 137,72 139,114 C127,126 113,131 100,131 C87,131 73,126 61,114 C63,72 74,30 100,30Z"/>
+      <g clip-path="url(#recorte)">
+        <rect x="0" y="0" width="200" height="250" fill="url(#trama)"/>
+        <path d="M100,6 C142,6 162,52 168,108 C171,136 186,166 189,194 C192,224 158,240 100,240 C130,214 150,170 146,124 C140,60 124,20 100,6Z" fill="#0E2410" opacity=".22"/>
+        <path d="M8,156 L44,146 L70,160 L100,150 L132,162 L160,148 L194,160 M8,196 L36,184 L66,200 L98,186 L128,202 L160,188 L194,198 M10,232 L40,220 L72,236 L104,222 L138,236 L170,222 L194,230 M44,146 L36,184 L40,220 M70,160 L66,200 L72,236 M100,150 L98,186 L104,222 M132,162 L128,202 L138,236 M160,148 L160,188 L170,222 M40,112 L44,146 M160,112 L160,148 M100,131 L100,150 M30,96 L50,66 L64,40 L86,18 M170,96 L150,66 L136,40 L114,18 M28,82 L58,76 M172,82 L142,76 M50,40 L70,48 M150,40 L130,48" fill="none" stroke="#4A2A14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity=".92"/>
+      </g>
+      <use href="#gota" x="56" y="166"/>
+      <use href="#gota" x="116" y="172"/>
+      <use href="#gota" x="146" y="208"/>
+      <use href="#gota" x="84" y="212"/>
+      <use href="#gota" x="30" y="206"/>
+      <use href="#gota" x="174" y="176"/>
+      <use href="#gota" x="152" y="96"/>
+      <use href="#gota" x="46" y="100"/>
     </g>
   </defs>
 </svg>
@@ -229,7 +260,13 @@ html:not(.pronto) #inicio .canto use{opacity:0}
       <div class="canto bl"><div class="gal"><svg viewBox="0 0 300 300"><use href="#ramo2"/></svg></div></div>
       <div class="canto br"><div class="gal"><svg viewBox="0 0 300 300"><use href="#ramo"/></svg></div></div>
       <div class="a-grid">
-        <h1 class="nome" aria-label="Caju"><span class="l" style="--i:0" aria-hidden="true">C</span><span class="l" style="--i:1" aria-hidden="true">a</span><span class="l" style="--i:2" aria-hidden="true">j</span><span class="l" style="--i:3" aria-hidden="true">u</span></h1>
+        <h1 class="nome"><span class="sr">Caju</span>
+          <span class="p" aria-hidden="true" style="left:4.47%;top:-.45%;width:76.09%;height:39.32%"><img src="img/logo-0.png" alt="" style="--i:0"></span>
+          <span class="p" aria-hidden="true" style="left:18.56%;top:36%;width:35.67%;height:31.55%"><img src="img/logo-1.png" alt="" style="--i:1"></span>
+          <span class="p" aria-hidden="true" style="left:55.39%;top:34.26%;width:40.04%;height:31.92%"><img src="img/logo-2.png" alt="" style="--i:2"></span>
+          <span class="p" aria-hidden="true" style="left:-.58%;top:66.04%;width:50.44%;height:34.42%"><img src="img/logo-3.png" alt="" style="--i:3"></span>
+          <span class="p" aria-hidden="true" style="left:51.8%;top:65.51%;width:48.79%;height:30.87%"><img src="img/logo-4.png" alt="" style="--i:4"></span>
+        </h1>
         <div class="a-texto">
           <p class="lead">Caju vem do tupi acaiu.</p>
           <p>Antes do calendário, os povos daqui contavam a idade pelas safras: cada florada do cajueiro era mais um ano vivido.</p>
@@ -240,15 +277,36 @@ html:not(.pronto) #inicio .canto use{opacity:0}
     </div>
   </section>
 
-  <section class="cena" id="porque">
+  <section class="cena" id="cajueiro">
+    <div class="palco">
+      <div class="k-grid">
+        <div class="b-txt esq">
+          <h2>O Cajueiro de Pirangi</h2>
+          <p>Em Parnamirim, ao lado de Natal, fica o maior cajueiro do mundo. É uma árvore só, do tamanho de um quarteirão.</p>
+          <p>Os galhos crescem para os lados, tocam o chão, criam raiz e viram árvore outra vez.</p>
+        </div>
+        <div class="k-fotos">
+          <figure class="k-foto aereo"><img src="img/cajueiro-aereo.jpg" width="276" height="328" alt="O Cajueiro de Pirangi visto de cima, ocupando um quarteirão perto do mar"></figure>
+          <figure class="k-foto placa"><img src="img/cajueiro-placa.jpg" width="175" height="300" alt="Placa amarela em forma de caju no tronco: Curve-se à natureza"></figure>
+        </div>
+        <div class="b-txt dir">
+          <h2>A pesquisa</h2>
+          <p>Estudamos a história da árvore e o que quem visita Natal costuma levar para casa: quase sempre um ímã ou uma camiseta.</p>
+          <p>Faltava uma lembrança que tivesse uso no dia a dia e contasse de onde veio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cena" id="conceito">
     <div class="palco">
       <div class="b-grid">
         <div class="b-txt esq">
-          <h2>Por que o cajueiro</h2>
-          <p>O Cajueiro de Pirangi é o maior do mundo e ainda cresce. Os galhos tocam o chão, criam raiz e viram árvore outra vez.</p>
-          <p>Queríamos uma peça com essa ideia: algo daqui que se espalha e vai junto com quem passa.</p>
+          <h2>O conceito</h2>
+          <p>Uma bolsa de ombro, para usar todo dia.</p>
+          <p>A peça leva o cajueiro junto com quem passa, do mesmo jeito que a árvore se espalha pelo chão.</p>
         </div>
-        <svg class="b-arte" viewBox="0 0 640 400" role="img" aria-label="Galho de cajueiro com três bolsas em forma de caju penduradas como frutas">
+        <svg class="b-arte" viewBox="0 0 640 400" role="img" aria-label="Galho de cajueiro com três bolsas penduradas como frutas">
           <path class="traco" pathLength="1" stroke-width="13" d="M12,150 C120,118 220,172 330,135 C440,100 520,132 612,104"/>
           <path class="traco" pathLength="1" stroke-width="6" d="M300,142 C318,96 350,64 396,44"/>
           <path class="traco" pathLength="1" stroke-width="5" d="M84,134 C74,104 62,82 40,60"/>
@@ -264,15 +322,29 @@ html:not(.pronto) #inicio .canto use{opacity:0}
             <use href="#folha" transform="translate(580,104) rotate(35) scale(1)" color="#3E6B2C"/>
             <use href="#folha" transform="translate(600,106) rotate(-30) scale(.7)" color="#B8693A"/>
           </g>
-          <g transform="translate(108,165) scale(.62)"><g class="pend p1" color="#E9A23B"><use href="#corpo"/><use href="#aba"/></g></g>
-          <g transform="translate(250,158) scale(.8)"><g class="pend p2" color="#DC6A2A"><use href="#corpo"/><use href="#aba"/></g></g>
-          <g transform="translate(442,130) scale(.58)"><g class="pend p3" color="#B9432C"><use href="#corpo"/><use href="#aba"/></g></g>
+          <g transform="translate(108,138) scale(.62)"><g class="pend p1" color="#356C3C"><use href="#bolsa-arte"/></g></g>
+          <g transform="translate(250,130) scale(.8)"><g class="pend p2" color="#2E6436"><use href="#bolsa-arte"/></g></g>
+          <g transform="translate(442,105) scale(.58)"><g class="pend p3" color="#285A30"><use href="#bolsa-arte"/></g></g>
         </svg>
         <div class="b-txt dir">
-          <h2>Por que uma bolsa</h2>
-          <p>Quem visita Natal leva um pedaço da cidade para casa, quase sempre um ímã ou uma camiseta.</p>
-          <p>Pensamos num presente que se usa todo dia e que conta, na forma e nas cores, de onde veio.</p>
+          <h2>Do cajueiro para a bolsa</h2>
+          <p>As folhas viraram o tecido verde. Os galhos, a rede de crochê marrom.</p>
+          <p>E os cajus, pequenas gotas laranja impressas em 3D.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cena" id="criativo">
+    <div class="palco">
+      <div class="m-grid">
+        <figure class="m-board"><img src="img/moodboard.jpg" width="987" height="748" alt="Moodboard: cajus, o tronco com a placa Curve-se à natureza, o cajueiro visto de cima, uma bolsa de crochê marrom, rendas em rede e as cores laranja, verde e marrom"><figcaption>Moodboard</figcaption></figure>
+        <div class="m-txt">
+          <h2>O processo criativo</h2>
+          <p>Juntamos o cajueiro, o fruto e peças de crochê num moodboard. Dali saíram as três cores e a rede que cobre a bolsa.</p>
+          <p>O desenho reúne tudo isso numa peça só.</p>
+        </div>
+        <figure class="m-desenho"><img src="img/desenho.jpg" width="610" height="860" alt="Protótipo desenhado: bolsa de ombro marrom coberta por uma rede, com gotas laranja e franjas"><figcaption>Protótipo desenhado</figcaption></figure>
       </div>
     </div>
   </section>
@@ -280,33 +352,33 @@ html:not(.pronto) #inicio .canto use{opacity:0}
   <section class="cena" id="processo">
     <div class="palco">
       <div class="c-grid">
-        <div class="c-txt c1"><h2>O molde</h2><p>Desenhamos o caju umas vinte vezes até a forma caber no ombro sem perder o jeito da fruta.</p></div>
-        <div class="c-mural" id="mural" role="img" aria-label="Colagem com as fotos do processo de fabricação"></div>
-        <div class="c-txt c2"><h2>O tecido</h2><p>Testamos três. Um rasgou na costura, outro desbotou no primeiro dia de sol.</p></div>
-        <div class="c-txt c3"><h2>A alça</h2><p>O maior perrengue: refizemos quatro vezes até ela parar de torcer no ombro.</p></div>
-        <div class="c-txt c4"><h2>O fecho</h2><p>A castanha virou o fecho. Foi a última parte a ficar pronta, na véspera.</p></div>
+        <div class="c-txt c1"><h2>O molde</h2><p>Antes do tecido, a bolsa existiu em papel: régua, tesoura e muitos ajustes até a alça cair bem no ombro.</p></div>
+        <div class="c-mural" id="mural"></div>
+        <div class="c-txt c2"><h2>O tecido</h2><p>Testamos a forma em algodão cru e depois tingimos o tecido de verde, na panela.</p></div>
+        <div class="c-txt c3"><h2>O crochê</h2><p>A rede marrom foi feita à mão, ponto a ponto, como os galhos que se espalham pelo chão.</p></div>
+        <div class="c-txt c4"><h2>Os cajus</h2><p>As gotas laranja saíram da impressora 3D, uma por uma, para pendurar na rede.</p></div>
       </div>
     </div>
   </section>
 
   <section class="cena" id="bolsa">
     <div class="palco">
-      <p class="d-fundo" aria-hidden="true">Caju</p>
+      <div class="d-fundo" aria-hidden="true"></div>
       <div class="d-centro">
         <div class="d-3d">
           <div class="giro" role="img" aria-label="A bolsa Caju girando">
-            <svg class="face" viewBox="-10 -80 220 340"><g color="#DC6A2A"><use href="#corpo"/><use href="#aba"/></g></svg>
+            <svg class="face" viewBox="-10 -10 220 300"><g color="#2E6436"><use href="#bolsa-arte"/></g></svg>
             <div class="lado"></div>
-            <svg class="face verso" viewBox="-10 -80 220 340"><g color="#DC6A2A"><use href="#corpo"/><use href="#verso"/></g></svg>
+            <svg class="face verso" viewBox="-10 -10 220 300"><g color="#2E6436"><use href="#bolsa-arte"/></g></svg>
           </div>
           <div class="sombra"></div>
         </div>
         <div class="d-info">
-          <p class="d-nome">Caju</p>
+          <img class="d-logo" src="img/logo.png" width="1029" height="1325" alt="Caju">
           <p>Bolsa de ombro feita à mão em Natal.</p>
         </div>
       </div>
-      <div class="etiqueta"><span>24 × 20 cm</span><span>Algodão cru</span><span>Costura à mão</span></div>
+      <div class="etiqueta"><span>Tecido tingido à mão</span><span>Rede de crochê</span><span>Cajus impressos em 3D</span></div>
     </div>
   </section>
 
@@ -320,36 +392,36 @@ html:not(.pronto) #inicio .canto use{opacity:0}
       <p class="e-sub">Natal, dezembro de 2026</p>
       <button class="topo" type="button" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
     </div>
-    <p class="nota">Prévia: textos e imagens provisórios.</p>
+    <p class="nota">Prévia: textos provisórios.</p>
   </section>
 </main>
 
 <script src="vendor/lenis-1.3.27.min.js"></script>
 <script>
 {
+  // fotos do processo, na ordem em que aconteceram; l, t e w em % do mural
   const fotos = [
-    {l:2,t:4,w:34,ar:"4/5",r:-6,c:"#C9A57E"},
-    {l:36,t:0,w:30,ar:"1/1",r:4,c:"#7E9361"},
-    {l:66,t:6,w:33,ar:"3/4",r:-3,c:"#D98E55"},
-    {l:20,t:30,w:36,ar:"4/3",r:3,c:"#D8C6A6"},
-    {l:52,t:33,w:32,ar:"4/5",r:-5,c:"#9C7352"},
-    {l:0,t:51,w:30,ar:"1/1",r:5,c:"#E2B260"},
-    {l:28,t:57,w:34,ar:"5/4",r:-2,c:"#8FA593"},
-    {l:64,t:59,w:34,ar:"1/1",r:4,c:"#B8705A"},
-    {l:12,t:74,w:30,ar:"4/3",r:-4,c:"#A98863"},
-    {l:44,t:76,w:30,ar:"4/3",r:3,c:"#6F8A55"}
+    ["molde", 619, 770, 2, 1, 31, -5, "Molde de papel kraft com régua, tesoura e caneta"],
+    ["tecido-cru", 720, 900, 36, 0, 29, 3, "Primeiro teste da bolsa em algodão cru"],
+    ["tingimento", 720, 810, 68, 5, 31, -3, "Tecido sendo tingido de verde na panela"],
+    ["costura", 720, 675, 12, 33, 35, 3, "Tecido verde passando na máquina de costura"],
+    ["base-verde", 720, 1080, 52, 30, 27, -4, "A base verde da bolsa pronta, com laço"],
+    ["croche-1", 610, 610, 0, 61, 30, 5, "Mãos fazendo a rede de crochê marrom"],
+    ["croche-2", 600, 640, 33, 62, 29, -2, "A rede de crochê crescendo sobre o colo"],
+    ["impressao-3d", 670, 670, 66, 64, 32, 4, "Impressora 3D fazendo as gotas laranja"]
   ];
-  document.getElementById("mural").innerHTML = fotos.map((f, i) => {
-    const ini = i * 5.6;
-    return `<figure class="foto" style="left:${f.l}%;top:${f.t}%;width:${f.w}%;aspect-ratio:${f.ar};--r:${f.r}deg;--c:${f.c};animation-range:contain ${ini}% contain ${ini + 14}%"></figure>`;
+  document.getElementById("mural").innerHTML = fotos.map(([n, w, h, l, t, lw, r, alt], i) => {
+    const ini = i * 6.6;
+    return `<figure class="foto" style="left:${l}%;top:${t}%;width:${lw}%;--r:${r}deg;animation-range:contain ${ini}% contain ${ini + 14}%"><img src="img/${n}.jpg" width="${w}" height="${h}" alt="${alt}" decoding="async"></figure>`;
   }).join("");
 
   document.getElementById("obrigado-txt").innerHTML = [..."Obrigado"].map((c, i) =>
     `<span class="l" aria-hidden="true" style="animation-range:entry ${25 + i * 5}% cover ${48 + i * 2}%">${c}</span>`).join("");
 
   const pronto = () => document.documentElement.classList.add("pronto");
-  document.fonts.ready.then(pronto);
-  setTimeout(pronto, 1200);
+  const pecas = [...document.querySelectorAll(".nome img")].map(i => i.decode().catch(() => {}));
+  Promise.all([document.fonts.ready, ...pecas]).then(pronto);
+  setTimeout(pronto, 1500);
 
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const lenis = !calmo && window.Lenis ? new Lenis({ autoRaf: true, lerp: 0.085 }) : null;
