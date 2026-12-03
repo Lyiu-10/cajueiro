@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caju, bolsa de ombro inspirada no Cajueiro de Pirangi</title>
+<title>Caju, a bolsa do maior cajueiro do mundo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -105 80 110'%3E%3Cpath d='M0,0 C18,-10 34,-45 30,-75 C27,-95 12,-102 0,-100 C-12,-102 -27,-95 -30,-75 C-34,-45 -18,-10 0,0Z' fill='%2356843A'/%3E%3C/svg%3E">
 <link rel="preload" href="fontes/young-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/literata.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,10 +21,10 @@
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 html.lenis,html.lenis body{height:auto}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(16px,1.2vw,19px)/1.62 "Literata",Georgia,serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(17px,1.32vw,21px)/1.6 "Literata",Georgia,serif;overflow-x:clip}
 ::selection{background:#F6D3B4;color:var(--ink)}
 h1,h2,.lead,.obrigado{font-family:var(--disp);font-weight:400;letter-spacing:-.015em;margin:0}
-h2{font-size:clamp(22px,1.75vw,29px);line-height:1.1;margin-bottom:.5em;color:var(--casca)}
+h2{font-size:clamp(24px,1.95vw,32px);line-height:1.1;margin-bottom:.5em;color:var(--casca)}
 p{margin:0 0 1em}
 img{display:block;max-width:100%;height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -67,13 +67,13 @@ img{display:block;max-width:100%;height:auto}
 .k-fotos{position:relative;height:66vh}
 .k-foto{position:absolute;margin:0;rotate:var(--r);box-shadow:var(--sombra)}
 .k-foto img{width:100%}
-.aereo{left:0;top:4%;width:64%;--r:-3deg}
-.placa{right:0;bottom:3%;width:40%;--r:4deg}
+.aereo{left:4%;top:6%;width:56%;--r:-3deg}
+.placa{right:4%;bottom:6%;width:36%;--r:4deg}
 
 .m-grid{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,40vw) minmax(0,19vw) minmax(0,15vw);gap:4.5vw;padding:0 6vw;align-items:center;justify-content:center}
 .m-grid figure{margin:0}
 .m-grid img{width:100%;mix-blend-mode:multiply}
-.m-grid figcaption{margin-top:.9em;font-size:14px;color:var(--suave)}
+.m-grid figcaption{margin-top:.9em;font-size:15px;color:var(--suave)}
 .m-desenho figcaption{text-align:center}
 
 .c-grid{position:absolute;inset:0;display:grid;grid-template-columns:21vw 1fr 21vw;grid-template-rows:1fr 1fr;gap:4.5vw;padding:9vh 5vw}
@@ -89,14 +89,14 @@ img{display:block;max-width:100%;height:auto}
 .d-centro{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:1vh}
 .d-3d{perspective:1600px}
 .giro{position:relative;height:56vh;aspect-ratio:220/300;transform-style:preserve-3d}
-.face{position:absolute;inset:0;width:100%;height:100%;overflow:visible;backface-visibility:hidden;transform:translateZ(2vh)}
-.verso{transform:rotateY(180deg) translateZ(2vh)}
-.lado{position:absolute;left:50%;top:49%;width:4vh;height:33%;margin-left:-2vh;border-radius:50%/14%;background:linear-gradient(90deg,#24502B,#3B7543 50%,#24502B);transform:rotateY(90deg)}
+/* a bolsa em fatias: cada uma é o mesmo desenho num Z diferente; as de fora só têm o corpo, então a alça fica fina e o corpo, gordo */
+.cam{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lado{position:absolute;top:0;left:50%;height:100%;overflow:visible}
 .sombra{width:52%;height:16px;margin:.5vh auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(46,29,18,.22),transparent)}
-.d-info{text-align:center}
+.d-info{text-align:center;max-width:27em}
 .d-info p{margin:0}
 .d-logo{height:9vh;width:auto;margin:0 auto 1vh}
-.etiqueta{position:absolute;right:8vw;bottom:13vh;padding:16px 24px 16px 34px;background:#F5EBDD;font-size:15px;line-height:1.75;rotate:3deg;box-shadow:0 1px 2px rgba(46,29,18,.2),0 10px 18px -10px rgba(46,29,18,.35)}
+.etiqueta{position:absolute;right:7vw;bottom:13vh;padding:16px 24px 16px 34px;background:#F5EBDD;font-size:16px;line-height:1.75;rotate:3deg;box-shadow:0 1px 2px rgba(46,29,18,.2),0 10px 18px -10px rgba(46,29,18,.35)}
 .etiqueta::before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(107,66,38,.45);pointer-events:none}
 .etiqueta::after{content:"";position:absolute;left:12px;top:50%;width:9px;height:9px;translate:0 -50%;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px rgba(107,66,38,.55)}
 .etiqueta span{display:block}
@@ -111,7 +111,6 @@ img{display:block;max-width:100%;height:auto}
 .topo:hover{background:var(--casca);color:#fff}
 .topo:focus-visible{outline:2px solid var(--caju);outline-offset:3px}
 .topo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.nota{position:absolute;bottom:3vh;left:0;right:0;margin:0;text-align:center;font-size:13px;color:var(--suave)}
 
 @media (prefers-reduced-motion: no-preference){
 html:not(.pronto) .nome img{transform:translateY(105%)}
@@ -187,8 +186,8 @@ html:not(.pronto) #inicio .canto use{opacity:0}
 @keyframes fundo{from{opacity:0;transform:scale(1.14)}35%{opacity:1}to{transform:scale(.96)}}
 @keyframes surge{from{opacity:0;transform:scale(.85)}}
 @keyframes etiqueta{from{opacity:0;transform:translateY(-4vh) rotate(-9deg)}}
-@keyframes gira{0%{transform:rotateY(0)}20%{transform:rotateY(62deg)}30%{transform:rotateY(118deg)}50%{transform:rotateY(180deg)}70%{transform:rotateY(242deg)}80%{transform:rotateY(298deg)}100%{transform:rotateY(360deg)}}
-@keyframes sombra{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.45)}}
+@keyframes gira{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+@keyframes sombra{0%,50%,100%{transform:scaleX(1)}25%,75%{transform:scaleX(.4)}}
 </style>
 </head>
 <body>
@@ -232,13 +231,17 @@ html:not(.pronto) #inicio .canto use{opacity:0}
       <use href="#folha" transform="translate(176,104) rotate(140) scale(.7)" color="#A4532C"/>
     </g>
     <!-- a bolsa: tecido verde, rede de crochê marrom e cajus laranja, como no protótipo desenhado -->
-    <g id="bolsa-arte">
-      <path d="M36,226 C33,244 30,258 27,272 M58,232 C57,250 55,262 52,280 M84,236 C84,252 82,266 80,276 M112,236 C114,252 114,266 116,280 M138,234 C141,250 143,262 146,272 M162,228 C166,244 170,256 174,266" fill="none" stroke="#4A2A14" stroke-width="1.6" stroke-linecap="round"/>
-      <path fill-rule="evenodd" fill="currentColor" d="M100,6 C142,6 162,52 168,108 C171,136 186,166 189,194 C192,224 158,240 100,240 C42,240 8,224 11,194 C14,166 29,136 32,108 C38,52 58,6 100,6Z M100,30 C126,30 137,72 139,114 C127,126 113,131 100,131 C87,131 73,126 61,114 C63,72 74,30 100,30Z"/>
+    <path id="franja" d="M36,226 C33,244 30,258 27,272 M58,232 C57,250 55,262 52,280 M84,236 C84,252 82,266 80,276 M112,236 C114,252 114,266 116,280 M138,234 C141,250 143,262 146,272 M162,228 C166,244 170,256 174,266" fill="none" stroke="#4A2A14" stroke-width="1.6" stroke-linecap="round"/>
+    <g id="bolsa-base">
+      <path id="silueta" fill-rule="evenodd" fill="currentColor" d="M100,6 C142,6 162,52 168,108 C171,136 186,166 189,194 C192,224 158,240 100,240 C42,240 8,224 11,194 C14,166 29,136 32,108 C38,52 58,6 100,6Z M100,30 C126,30 137,72 139,114 C127,126 113,131 100,131 C87,131 73,126 61,114 C63,72 74,30 100,30Z"/>
       <g clip-path="url(#recorte)">
         <rect x="0" y="0" width="200" height="250" fill="url(#trama)"/>
         <path d="M100,6 C142,6 162,52 168,108 C171,136 186,166 189,194 C192,224 158,240 100,240 C130,214 150,170 146,124 C140,60 124,20 100,6Z" fill="#0E2410" opacity=".22"/>
-        <path d="M8,156 L44,146 L70,160 L100,150 L132,162 L160,148 L194,160 M8,196 L36,184 L66,200 L98,186 L128,202 L160,188 L194,198 M10,232 L40,220 L72,236 L104,222 L138,236 L170,222 L194,230 M44,146 L36,184 L40,220 M70,160 L66,200 L72,236 M100,150 L98,186 L104,222 M132,162 L128,202 L138,236 M160,148 L160,188 L170,222 M40,112 L44,146 M160,112 L160,148 M100,131 L100,150 M30,96 L50,66 L64,40 L86,18 M170,96 L150,66 L136,40 L114,18 M28,82 L58,76 M172,82 L142,76 M50,40 L70,48 M150,40 L130,48" fill="none" stroke="#4A2A14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity=".92"/>
+      </g>
+    </g>
+    <g id="bolsa-det">
+      <g clip-path="url(#recorte)">
+        <path d="M8,156 L44,146 L70,160 L100,150 L132,162 L160,148 L194,160 M8,196 L36,184 L66,200 L98,186 L128,202 L160,188 L194,198 M24,214 L40,208 L72,222 L104,210 L138,222 L170,208 L180,212 M44,146 L36,184 L40,208 M70,160 L66,200 L72,222 M100,150 L98,186 L104,210 M132,162 L128,202 L138,222 M160,148 L160,188 L170,208 M40,112 L44,146 M160,112 L160,148 M100,131 L100,150 M37,96 L50,66 L64,40 L86,18 M163,96 L150,66 L136,40 L114,18 M40,80 L58,76 M160,80 L142,76 M50,40 L70,48 M150,40 L130,48" fill="none" stroke="#4A2A14" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" opacity=".92"/>
       </g>
       <use href="#gota" x="56" y="166"/>
       <use href="#gota" x="116" y="172"/>
@@ -246,9 +249,10 @@ html:not(.pronto) #inicio .canto use{opacity:0}
       <use href="#gota" x="84" y="212"/>
       <use href="#gota" x="30" y="206"/>
       <use href="#gota" x="174" y="176"/>
-      <use href="#gota" x="152" y="96"/>
-      <use href="#gota" x="46" y="100"/>
+      <use href="#gota" x="154" y="78"/>
+      <use href="#gota" x="46" y="78"/>
     </g>
+    <g id="bolsa-arte"><use href="#franja"/><use href="#bolsa-base"/><use href="#bolsa-det"/></g>
   </defs>
 </svg>
 
@@ -269,8 +273,8 @@ html:not(.pronto) #inicio .canto use{opacity:0}
         </h1>
         <div class="a-texto">
           <p class="lead">Caju vem do tupi acaiu.</p>
-          <p>Antes do calendário, os povos daqui contavam a idade pelas safras: cada florada do cajueiro era mais um ano vivido.</p>
-          <p>Demos esse nome à bolsa porque ela também foi feita para atravessar muitas safras e lembrar, a cada uso, de onde veio.</p>
+          <p>Antes do calendário, os povos daqui contavam a idade pelas safras: cada safra de caju era mais um ano vivido.</p>
+          <p>É também o nome da nossa bolsa de ombro em crochê, feita à mão pelo grupo para a marca BLOOM.</p>
         </div>
       </div>
       <div class="dica" aria-hidden="true"><svg viewBox="-40 -105 80 115"><use href="#folha" color="#56843A"/></svg></div>
@@ -282,17 +286,17 @@ html:not(.pronto) #inicio .canto use{opacity:0}
       <div class="k-grid">
         <div class="b-txt esq">
           <h2>O Cajueiro de Pirangi</h2>
-          <p>Em Parnamirim, ao lado de Natal, fica o maior cajueiro do mundo. É uma árvore só, do tamanho de um quarteirão.</p>
-          <p>Os galhos crescem para os lados, tocam o chão, criam raiz e viram árvore outra vez.</p>
+          <p>Fica na praia de Pirangi do Norte, em Parnamirim. Os galhos crescem para os lados, tocam o chão, criam raízes e viram tronco de novo.</p>
+          <p>A copa cobre cerca de 9 mil m², e desde 1994 está no Guinness como o maior cajueiro do mundo.</p>
         </div>
         <div class="k-fotos">
-          <figure class="k-foto aereo"><img src="img/cajueiro-aereo.jpg" width="276" height="328" alt="O Cajueiro de Pirangi visto de cima, ocupando um quarteirão perto do mar"></figure>
+          <figure class="k-foto aereo"><img src="img/cajueiro-aereo.jpg" width="276" height="328" alt="O Cajueiro de Pirangi visto de cima, perto do mar"></figure>
           <figure class="k-foto placa"><img src="img/cajueiro-placa.jpg" width="175" height="300" alt="Placa amarela em forma de caju no tronco: Curve-se à natureza"></figure>
         </div>
         <div class="b-txt dir">
           <h2>A pesquisa</h2>
-          <p>Estudamos a história da árvore e o que quem visita Natal costuma levar para casa: quase sempre um ímã ou uma camiseta.</p>
-          <p>Faltava uma lembrança que tivesse uso no dia a dia e contasse de onde veio.</p>
+          <p>Pela tradição, o cajueiro foi plantado em 1888 por um pescador. Recebe mais de 300 mil visitantes por ano e dá cerca de 80 mil cajus, oferecidos a quem passa.</p>
+          <p>Mesmo sendo cartão-postal do estado, costuma ficar só no passeio e na foto. Quisemos levá-lo para o dia a dia.</p>
         </div>
       </div>
     </div>
@@ -303,10 +307,10 @@ html:not(.pronto) #inicio .canto use{opacity:0}
       <div class="b-grid">
         <div class="b-txt esq">
           <h2>O conceito</h2>
-          <p>Uma bolsa de ombro, para usar todo dia.</p>
-          <p>A peça leva o cajueiro junto com quem passa, do mesmo jeito que a árvore se espalha pelo chão.</p>
+          <p>O patrimônio cultural pode ser carregado.</p>
+          <p>Uma hobo bag, de forma orgânica como a árvore. Por ser de uso diário, leva o cajueiro para além da praia de Pirangi.</p>
         </div>
-        <svg class="b-arte" viewBox="0 0 640 400" role="img" aria-label="Galho de cajueiro com três bolsas penduradas como frutas">
+        <svg class="b-arte" viewBox="0 0 640 400" role="img" aria-label="Galho de cajueiro com três bolsas penduradas como frutos">
           <path class="traco" pathLength="1" stroke-width="13" d="M12,150 C120,118 220,172 330,135 C440,100 520,132 612,104"/>
           <path class="traco" pathLength="1" stroke-width="6" d="M300,142 C318,96 350,64 396,44"/>
           <path class="traco" pathLength="1" stroke-width="5" d="M84,134 C74,104 62,82 40,60"/>
@@ -328,8 +332,8 @@ html:not(.pronto) #inicio .canto use{opacity:0}
         </svg>
         <div class="b-txt dir">
           <h2>Do cajueiro para a bolsa</h2>
-          <p>As folhas viraram o tecido verde. Os galhos, a rede de crochê marrom.</p>
-          <p>E os cajus, pequenas gotas laranja impressas em 3D.</p>
+          <p>O tecido verde é a copa vista de cima. As tiras de crochê marrom são os galhos, e as miçangas laranja, os cajus.</p>
+          <p>O crochê vem do artesanato potiguar, forte no Seridó.</p>
         </div>
       </div>
     </div>
@@ -341,10 +345,10 @@ html:not(.pronto) #inicio .canto use{opacity:0}
         <figure class="m-board"><img src="img/moodboard.jpg" width="987" height="748" alt="Moodboard: cajus, o tronco com a placa Curve-se à natureza, o cajueiro visto de cima, uma bolsa de crochê marrom, rendas em rede e as cores laranja, verde e marrom"><figcaption>Moodboard</figcaption></figure>
         <div class="m-txt">
           <h2>O processo criativo</h2>
-          <p>Juntamos o cajueiro, o fruto e peças de crochê num moodboard. Dali saíram as três cores e a rede que cobre a bolsa.</p>
-          <p>O desenho reúne tudo isso numa peça só.</p>
+          <p>Começamos pesquisando modelos, técnicas e referências, e juntamos tudo num moodboard.</p>
+          <p>No primeiro esboço, a bolsa era marrom por fora. Depois, optamos pelo verde.</p>
         </div>
-        <figure class="m-desenho"><img src="img/desenho.jpg" width="610" height="860" alt="Protótipo desenhado: bolsa de ombro marrom coberta por uma rede, com gotas laranja e franjas"><figcaption>Protótipo desenhado</figcaption></figure>
+        <figure class="m-desenho"><img src="img/desenho.jpg" width="610" height="860" alt="Primeiro esboço: bolsa de ombro marrom coberta por uma rede de crochê, com miçangas laranja e franjas"><figcaption>Primeiro esboço</figcaption></figure>
       </div>
     </div>
   </section>
@@ -352,11 +356,11 @@ html:not(.pronto) #inicio .canto use{opacity:0}
   <section class="cena" id="processo">
     <div class="palco">
       <div class="c-grid">
-        <div class="c-txt c1"><h2>O molde</h2><p>Antes do tecido, a bolsa existiu em papel: régua, tesoura e muitos ajustes até a alça cair bem no ombro.</p></div>
+        <div class="c-txt c1"><h2>O molde</h2><p>Modelamos em papel e costuramos um protótipo de teste. A alça ficou larga demais e precisou de ajuste.</p></div>
         <div class="c-mural" id="mural"></div>
-        <div class="c-txt c2"><h2>O tecido</h2><p>Testamos a forma em algodão cru e depois tingimos o tecido de verde, na panela.</p></div>
-        <div class="c-txt c3"><h2>O crochê</h2><p>A rede marrom foi feita à mão, ponto a ponto, como os galhos que se espalham pelo chão.</p></div>
-        <div class="c-txt c4"><h2>Os cajus</h2><p>As gotas laranja saíram da impressora 3D, uma por uma, para pendurar na rede.</p></div>
+        <div class="c-txt c2"><h2>O tecido</h2><p>Trocamos o primeiro tecido por algodão cru, tingido de verde em água quente. Depois de seco, foi cortado e costurado.</p></div>
+        <div class="c-txt c3"><h2>O crochê</h2><p>Feito com as medidas do protótipo. Por ser orgânico e irregular, foi desmontado algumas vezes até dar certo.</p></div>
+        <div class="c-txt c4"><h2>As miçangas</h2><p>Impressas em 3D e costuradas por último, unindo a tecnologia ao artesanal.</p></div>
       </div>
     </div>
   </section>
@@ -366,19 +370,16 @@ html:not(.pronto) #inicio .canto use{opacity:0}
       <div class="d-fundo" aria-hidden="true"></div>
       <div class="d-centro">
         <div class="d-3d">
-          <div class="giro" role="img" aria-label="A bolsa Caju girando">
-            <svg class="face" viewBox="-10 -10 220 300"><g color="#2E6436"><use href="#bolsa-arte"/></g></svg>
-            <div class="lado"></div>
-            <svg class="face verso" viewBox="-10 -10 220 300"><g color="#2E6436"><use href="#bolsa-arte"/></g></svg>
-          </div>
+          <div class="giro" id="giro" role="img" aria-label="A bolsa Caju girando"></div>
           <div class="sombra"></div>
         </div>
         <div class="d-info">
           <img class="d-logo" src="img/logo.png" width="1029" height="1325" alt="Caju">
-          <p>Bolsa de ombro feita à mão em Natal.</p>
+          <p>Hobo bag em crochê, feita à mão para a marca BLOOM.</p>
+          <p>O cajueiro sai do passeio e da foto e entra na rotina de quem usa a bolsa.</p>
         </div>
       </div>
-      <div class="etiqueta"><span>Tecido tingido à mão</span><span>Rede de crochê</span><span>Cajus impressos em 3D</span></div>
+      <div class="etiqueta"><span>Algodão cru tingido</span><span>Crochê em linha amigurumi</span><span>Miçangas impressas em 3D</span></div>
     </div>
   </section>
 
@@ -392,7 +393,6 @@ html:not(.pronto) #inicio .canto use{opacity:0}
       <p class="e-sub">Natal, dezembro de 2026</p>
       <button class="topo" type="button" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
     </div>
-    <p class="nota">Prévia: textos provisórios.</p>
   </section>
 </main>
 
@@ -402,18 +402,64 @@ html:not(.pronto) #inicio .canto use{opacity:0}
   // fotos do processo, na ordem em que aconteceram; l, t e w em % do mural
   const fotos = [
     ["molde", 619, 770, 2, 1, 31, -5, "Molde de papel kraft com régua, tesoura e caneta"],
-    ["tecido-cru", 720, 900, 36, 0, 29, 3, "Primeiro teste da bolsa em algodão cru"],
+    ["tecido-cru", 720, 900, 36, 0, 29, 3, "Protótipo de teste da bolsa, em tecido claro"],
     ["tingimento", 720, 810, 68, 5, 31, -3, "Tecido sendo tingido de verde na panela"],
     ["costura", 720, 675, 12, 33, 35, 3, "Tecido verde passando na máquina de costura"],
     ["base-verde", 720, 1080, 52, 30, 27, -4, "A base verde da bolsa pronta, com laço"],
     ["croche-1", 610, 610, 0, 61, 30, 5, "Mãos fazendo a rede de crochê marrom"],
     ["croche-2", 600, 640, 33, 62, 29, -2, "A rede de crochê crescendo sobre o colo"],
-    ["impressao-3d", 670, 670, 66, 64, 32, 4, "Impressora 3D fazendo as gotas laranja"]
+    ["impressao-3d", 670, 670, 66, 64, 32, 4, "Impressora 3D fazendo as miçangas laranja"]
   ];
   document.getElementById("mural").innerHTML = fotos.map(([n, w, h, l, t, lw, r, alt], i) => {
     const ini = i * 6.6;
     return `<figure class="foto" style="left:${l}%;top:${t}%;width:${lw}%;--r:${r}deg;animation-range:contain ${ini}% contain ${ini + 14}%"><img src="img/${n}.jpg" width="${w}" height="${h}" alt="${alt}" decoding="async"></figure>`;
   }).join("");
+
+  // bolsa em 3D: N fatias do mesmo desenho ao longo do Z. As de fora perdem a alça e as pontas de baixo,
+  // então o corpo fica gordo e arredondado e a alça, fina. A lateral (perfil) é calculada da mesma regra.
+  {
+    const U = 56 / 300;                 // vh por unidade do desenho (.giro tem 56vh para 300 unidades)
+    const T = 64, t = 16, N = 31;       // espessura do corpo e da alça, em unidades; número de fatias
+    const fatia = a => (a <= t / 2 ? 0 : (a - t / 2) / (T / 2 - t / 2));
+    let h = "";
+    const zk = k => -T / 2 + k * T / (N - 1);
+    const topoDe = k => { const a = Math.abs(zk(k)); return a <= t / 2 ? -10 : 98 + 70 * fatia(a) ** 1.6; };
+    for (let k = 0; k < N; k++) {
+      const z = zk(k), a = Math.abs(z), f = fatia(a);
+      const topo = topoDe(k);
+      const meio = k === (N - 1) / 2;   // só a fatia do meio leva a franja
+      const fundo = meio ? 290 : a <= t / 2 ? 241 : 241 - 18 * f * f;
+      // a rede e as gotas só aparecem onde esta fatia é a mais de fora; nas de dentro, de perfil, viravam riscos
+      const fora = z > 0 ? k + 1 : k - 1;
+      const ate = fora < 0 || fora >= N ? 300 : topoDe(fora);
+      const det = ate - topo > 1 ? `<clipPath id="fb${k}"><rect x="-10" y="${(topo - 6).toFixed(1)}" width="220" height="${(ate - topo + 12).toFixed(1)}"/></clipPath>` : "";
+      // corte com borda macia (4 unidades para cada lado): os degraus entre fatias vizinhas se fundem
+      const o = y => Math.min(1, Math.max(0, (y + 10) / 300)).toFixed(4);
+      const grad = `<stop offset="${o(topo - 4)}" stop-color="#fff" stop-opacity="${topo < 0 ? 1 : 0}"/><stop offset="${o(topo + 4)}" stop-color="#fff"/><stop offset="${o(fundo - 4)}" stop-color="#fff"/><stop offset="${o(fundo + 4)}" stop-color="#fff" stop-opacity="${fundo > 280 ? 1 : 0}"/>`;
+      h += `<svg class="cam" viewBox="-10 -10 220 300" style="transform:translateZ(${(z * U).toFixed(3)}vh)"><defs><linearGradient id="fg${k}" x1="0" y1="-10" x2="0" y2="290" gradientUnits="userSpaceOnUse">${grad}</linearGradient><mask id="fm${k}" maskUnits="userSpaceOnUse" x="-10" y="-10" width="220" height="300"><rect x="-10" y="-10" width="220" height="300" fill="url(#fg${k})"/></mask>${det}</defs><g mask="url(#fm${k})" color="#2E6436">${meio ? '<use href="#franja"/>' : ""}<use href="#bolsa-base"/>${det ? `<use href="#bolsa-det" clip-path="url(#fb${k})"/>` : ""}<use href="#silueta" color="#06140A" opacity="${(0.2 * (1 - a / (T / 2))).toFixed(3)}"/></g></svg>`;
+    }
+    const meia = y => {
+      if (y < 98) return (t / 2) * Math.min(1, Math.sqrt(Math.max(0, y - 4) / 6));
+      const f = Math.min(1, ((y - 98) / 70) ** (1 / 1.6), Math.sqrt(Math.max(0, 241 - y) / 18));
+      return t / 2 + f * (T / 2 - t / 2);
+    };
+    const contorno = (y0, y1) => {
+      const ys = [];
+      for (let y = y0; y <= y1; y += 2) ys.push(y);
+      return "M" + ys.map(y => `${meia(y).toFixed(1)},${y}`).join(" L") + " L" + ys.reverse().map(y => `${(-meia(y)).toFixed(1)},${y}`).join(" L") + "Z";
+    };
+    // no meio: só o topo da alça e o corpo (no vão da alça não há nada no centro); os braços da alça ganham lateral própria
+    const centro = contorno(4, 32) + contorno(129, 240), braco = contorno(28, 138);
+    const fios = [150, 190, 226].map(y => `M${(-meia(y)).toFixed(1)},${y} Q0,${y + 6} ${meia(y).toFixed(1)},${y}`).join(" ");
+    const L = T + 4;
+    const lado = (d, tf, extra = "", origem = "50% 50%") => `<svg class="lado" viewBox="${-L / 2} -10 ${L} 300" style="width:${(L * U).toFixed(3)}vh;margin-left:${(-L * U / 2).toFixed(3)}vh;transform-origin:${origem};transform:${tf}"><path d="${d}" fill="url(#ladoLuz)"/><path d="${d}" fill="url(#trama)"/>${extra}</svg>`;
+    h += `<svg class="defs"><defs><linearGradient id="ladoLuz"><stop offset="0" stop-color="#1F4A26"/><stop offset=".5" stop-color="#34703D"/><stop offset="1" stop-color="#1F4A26"/></linearGradient></defs></svg>`;
+    const franja = "M-12,232 C-13,246 -14,256 -15,268 M-4,236 C-4,250 -5,260 -5,274 M5,236 C5,250 6,262 6,272 M13,232 C14,246 15,256 17,266";
+    // cada braço da alça vai do topo (perto do meio) até o corpo (mais aberto): a lateral dele acompanha essa inclinação
+    const braço = s => lado(braco, `translateX(${(s * 39 * U).toFixed(3)}vh) rotateZ(${-s * 16.8}deg) rotateY(90deg)`, "", `50% ${((77 + 10) / 3).toFixed(2)}%`);
+    h += lado(centro, "rotateY(90deg)", `<path d="${fios}" fill="none" stroke="#4A2A14" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><path d="${franja}" fill="none" stroke="#4A2A14" stroke-width="1.6" stroke-linecap="round"/>`) + [-1, 1].map(s => braço(s)).join("");
+    document.getElementById("giro").innerHTML = h;
+  }
 
   document.getElementById("obrigado-txt").innerHTML = [..."Obrigado"].map((c, i) =>
     `<span class="l" aria-hidden="true" style="animation-range:entry ${25 + i * 5}% cover ${48 + i * 2}%">${c}</span>`).join("");
