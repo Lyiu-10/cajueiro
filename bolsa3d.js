@@ -63,7 +63,7 @@
       vec3 n = normalize(nM);
       vec3 v = vec3(-sin(ang), 0., cos(ang));                     // direção da câmera, no espaço da bolsa
       float estica = abs(n.z) / max(abs(dot(n, v)), .04);          // quanto a foto estica nesse ponto, visto daqui
-      float wf = smoothstep(.6, .95, estica);
+      float wf = smoothstep(.75, 1., estica);
       vec4 foto = texture(cor, uv);
       float wx = n.x * n.x, wy = n.y * n.y;
       vec3 crochet = (texture(rede, pM.zy / tamRede).rgb * wx + texture(rede, pM.xz / tamRede).rgb * wy) / max(wx + wy, 1e-4);
@@ -80,20 +80,21 @@
   const fios = prog(GIRA + `
     in vec2 p; in vec3 c; in vec3 te;  // canto da tira (px da foto), (x do centro, profundidade, 1 = fita), (u, v da textura, 1 = emenda)
     uniform float cx; uniform vec2 tam;
-    out vec2 uv; out float prof, emenda;
+    out vec2 uv; out float prof, emenda, fita;
     void main() {
       // cordão: tira que sempre olha para a câmera; fita (o laço verde): plano que gira com a bolsa e afina de perfil
       vec3 r = gira(vec3(c.x - cx + c.z * (p.x - c.x), p.y, c.y));
       prof = r.z;
-      uv = te.xy / tam; emenda = te.z;
+      uv = te.xy / tam; emenda = te.z; fita = c.z;
       gl_Position = vec4((r.x + (1. - c.z) * (p.x - c.x)) / (bw * .5), 1. - 2. * p.y / bh, -r.z / 400., 1.);
     }`, `
-    in vec2 uv; in float prof, emenda;
+    in vec2 uv; in float prof, emenda, fita;
     uniform sampler2D fio; uniform float ang;
     out vec4 o;
     void main() {
       vec4 t = texture(fio, uv);
       t.a *= mix(1., smoothstep(.25, .7, abs(sin(ang))), emenda);   // a emenda até o corpo só aparece de lado
+      t.a *= mix(1., smoothstep(.55, .9, abs(cos(ang))), fita);     // a ponta do laço some quando a bolsa vira (de lado parecia plástico)
       if (t.a < .02) discard;
       vec3 c = t.rgb * mix(.78, 1., clamp((prof + 90.) / 180., 0., 1.));
       o = vec4(c * t.a, t.a);
