@@ -109,6 +109,12 @@ img{display:block;max-width:100%;height:auto}
 .fim{position:relative;height:100vh;overflow:hidden;display:grid;place-items:center}
 .fim .canto{scale:.82}.fim .tl{transform-origin:0 0}.fim .tr{transform-origin:100% 0}.fim .bl{transform-origin:0 100%}.fim .br{transform-origin:100% 100%}
 .e-centro{text-align:center}
+.rodape{position:absolute;left:50%;translate:-50% 0;bottom:2vh;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:.7em;font-size:max(11px,min(.8vw,1.4vh));letter-spacing:.14em;text-transform:uppercase;color:var(--suave);opacity:.6}
+.rodape a{color:inherit;text-decoration:none}
+.rodape a:hover{color:var(--caju)}
+.rodape a:focus-visible{outline:2px solid var(--caju);outline-offset:3px;border-radius:4px}
+.r-ico{display:grid;place-items:center;width:2em;height:2em}
+.r-ico svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .obrigado{font-size:min(11.5vw,17vh);line-height:1;color:var(--caju);clip-path:inset(-.6em -.3em -.32em -.3em)}
 .l{display:inline-block;transition:translate .35s var(--ease)}
 .obrigado .l:hover{translate:0 -.08em}
@@ -414,6 +420,11 @@ html:not(.pronto) #inicio .canto use{opacity:0}
       </div>
       <button class="topo" type="button" aria-label="Voltar ao início"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
     </div>
+    <footer class="rodape">
+      <span>Desenvolvido por <a href="https://www.mountain.tec.br" target="_blank" rel="noopener">Mountain</a></span>
+      <a class="r-ico" href="https://www.instagram.com/mountain_desenvolviment/" target="_blank" rel="noopener" aria-label="Instagram da Mountain"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg></a>
+      <a class="r-ico" href="https://www.mountain.tec.br" target="_blank" rel="noopener" aria-label="Site da Mountain"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.5 3.9 5.5 3.9 9s-1.3 6.5-3.9 9c-2.6-2.5-3.9-5.5-3.9-9S9.4 5.5 12 3z"/></svg></a>
+    </footer>
   </section>
 </main>
 
