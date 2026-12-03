@@ -25,11 +25,11 @@
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 html.lenis,html.lenis body{height:auto}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(18px,1.36vw,22px)/1.6 var(--texto);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 max(18px,min(1.62vw,2.8vh))/1.55 var(--texto);overflow-x:clip}
 ::selection{background:#F6D3B4;color:var(--ink)}
 h1,h2,.obrigado{font-family:var(--disp);font-weight:400;margin:0}
 .lead{font-weight:400;margin:0}
-h2{font-size:clamp(32px,2.7vw,44px);line-height:1.2;text-wrap:balance;margin-bottom:.45em;color:var(--caju);letter-spacing:.01em}
+h2{font-size:max(34px,min(3.3vw,5.7vh));line-height:1.2;text-wrap:balance;margin-bottom:.45em;color:var(--caju);letter-spacing:.01em}
 p{margin:0 0 1em}
 img{display:block;max-width:100%;height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -39,10 +39,10 @@ img{display:block;max-width:100%;height:auto}
 .canto{position:absolute;aspect-ratio:1;pointer-events:none}
 .gal{width:100%;height:100%}
 .canto svg{display:block;width:100%;height:100%;overflow:visible}
-.tl{top:0;left:0;width:27vw;--dx:-45%;--dy:-45%}
-.tr{top:0;right:0;width:23vw;--dx:45%;--dy:-45%}
-.bl{bottom:0;left:0;width:21vw;--dx:-45%;--dy:45%}
-.br{bottom:0;right:0;width:25vw;--dx:45%;--dy:45%}
+.tl{top:0;left:0;width:min(27vw,44vh);--dx:-45%;--dy:-45%}
+.tr{top:0;right:0;width:min(23vw,38vh);--dx:45%;--dy:-45%}
+.bl{bottom:0;left:0;width:min(21vw,34vh);--dx:-45%;--dy:45%}
+.br{bottom:0;right:0;width:min(25vw,40vh);--dx:45%;--dy:45%}
 .tl .gal{transform-origin:0 0}
 .tr .gal{transform-origin:100% 0}
 .bl .gal{transform-origin:0 100%}
@@ -57,31 +57,31 @@ img{display:block;max-width:100%;height:auto}
 .p img{width:100%;height:100%;transition:translate .35s var(--ease)}
 .p:hover img{translate:0 -5%}
 .a-texto{max-width:32em}
-.lead{font-size:clamp(26px,2.1vw,34px);line-height:1.2;margin-bottom:.7em;color:var(--casca)}
+.lead{font-size:max(22px,min(2.5vw,4.3vh));line-height:1.2;margin-bottom:.7em;color:var(--casca)}
 .dica{display:none;position:absolute;left:50%;bottom:5vh;translate:-50% 0;width:20px}
 .dica svg{display:block;width:100%;overflow:visible}
 
-.b-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr minmax(0,38vw) 1fr;gap:5vw;padding:0 5vw;align-items:center}
+.b-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr minmax(0,32vw) 1fr;gap:4vw;padding:0 4.5vw;align-items:center}
 .b-arte{display:block;width:100%;height:auto;overflow:visible}
-.b-txt{max-width:21em}
+.b-txt{max-width:17em}
 .esq{justify-self:end}
 .traco{fill:none;stroke:#6B4226;stroke-linecap:round;stroke-dasharray:1}
 .pend{transform-box:fill-box;transform-origin:50% 0}
 
-.k-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr minmax(0,28vw) 1fr;gap:5vw;padding:0 6vw;align-items:center}
+.k-grid{position:absolute;inset:0;display:grid;grid-template-columns:1fr minmax(0,24vw) 1fr;gap:4vw;padding:0 4.5vw;align-items:center}
 .k-fotos{position:relative;height:66vh}
 .k-foto{position:absolute;margin:0;rotate:var(--r);box-shadow:var(--sombra)}
 .k-foto img{width:100%}
 .aereo{left:4%;top:6%;width:56%;--r:-3deg}
 .placa{right:4%;bottom:6%;width:36%;--r:4deg}
 
-.m-grid{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,40vw) minmax(0,19vw) minmax(0,15vw);gap:4.5vw;padding:0 6vw;align-items:center;justify-content:center}
+.m-grid{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,35vw) minmax(0,26vw) minmax(0,14vw);gap:4vw;padding:0 4vw;align-items:center;justify-content:center}
 .m-grid figure{margin:0}
 .m-grid img{width:100%;mix-blend-mode:multiply}
-.m-grid figcaption{margin-top:.9em;font-size:15px;color:var(--suave)}
+.m-grid figcaption{margin-top:.8em;font-size:max(17px,min(1.4vw,2.4vh));color:var(--suave)}
 .m-desenho figcaption{text-align:center}
 
-.c-grid{position:absolute;inset:0;display:grid;grid-template-columns:21vw 1fr 21vw;grid-template-rows:1fr 1fr;gap:4.5vw;padding:9vh 5vw}
+.c-grid{position:absolute;inset:0;display:grid;grid-template-columns:25vw 1fr 25vw;grid-template-rows:1fr 1fr;gap:3.5vw;padding:7vh 4vw}
 .c-mural{grid-column:2;grid-row:1/3;position:relative}
 .c1{grid-area:1/1;align-self:start}
 .c2{grid-area:1/3;align-self:start}
@@ -93,22 +93,23 @@ img{display:block;max-width:100%;height:auto}
 .d-fundo{position:absolute;inset:5vh 0 15vh;background:#FCE9D9;-webkit-mask:url(img/logo.png) center/contain no-repeat;mask:url(img/logo.png) center/contain no-repeat;pointer-events:none}
 .d-centro{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:1vh}
 .d-3d{perspective:1600px}
-.giro{position:relative;height:56vh;aspect-ratio:220/300;transform-style:preserve-3d}
+.giro{position:relative;height:52vh;aspect-ratio:556/900;transform-style:preserve-3d}
 /* a bolsa em fatias: cada uma é o mesmo desenho num Z diferente; as de fora só têm o corpo, então a alça fica fina e o corpo, gordo */
 .cam{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .lado{position:absolute;top:0;left:50%;height:100%;overflow:visible}
 .sombra{width:52%;height:16px;margin:.5vh auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(46,29,18,.22),transparent)}
-.d-info{text-align:center;max-width:27em}
+.d-info{text-align:center;max-width:26em}
 .d-info p{margin:0}
-.d-logo{height:9vh;width:auto;margin:0 auto 2.6vh}
-.etiqueta{position:absolute;right:7vw;bottom:13vh;padding:16px 24px 16px 34px;background:#F5EBDD;font-size:16px;line-height:1.75;rotate:3deg;box-shadow:0 1px 2px rgba(46,29,18,.2),0 10px 18px -10px rgba(46,29,18,.35)}
+.d-logo{height:7vh;width:auto;margin:0 auto 2vh}
+.etiqueta{position:absolute;right:5vw;top:50vh;padding:1.1em 1.6em 1.1em 2.3em;background:#F5EBDD;font-size:max(17px,min(1.4vw,2.4vh));line-height:1.7;rotate:3deg;box-shadow:0 1px 2px rgba(46,29,18,.2),0 10px 18px -10px rgba(46,29,18,.35)}
 .etiqueta::before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(107,66,38,.45);pointer-events:none}
 .etiqueta::after{content:"";position:absolute;left:12px;top:50%;width:9px;height:9px;translate:0 -50%;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px rgba(107,66,38,.55)}
 .etiqueta span{display:block}
 
 .fim{position:relative;height:100vh;overflow:hidden;display:grid;place-items:center}
+.fim .canto{scale:.82}.fim .tl{transform-origin:0 0}.fim .tr{transform-origin:100% 0}.fim .bl{transform-origin:0 100%}.fim .br{transform-origin:100% 100%}
 .e-centro{text-align:center}
-.obrigado{font-size:13vw;line-height:1;color:var(--caju);clip-path:inset(-.6em -.3em -.32em -.3em)}
+.obrigado{font-size:min(13vw,21vh);line-height:1;color:var(--caju);clip-path:inset(-.6em -.3em -.32em -.3em)}
 .l{display:inline-block;transition:translate .35s var(--ease)}
 .obrigado .l:hover{translate:0 -.08em}
 .e-sub{color:var(--suave);margin:5vh 0 0}
@@ -420,49 +421,59 @@ html:not(.pronto) #inicio .canto use{opacity:0}
     return `<figure class="foto" style="left:${l}%;top:${t}%;width:${lw}%;--r:${r}deg;animation-range:contain ${ini}% contain ${ini + 14}%"><img src="img/${n}.jpg" width="${w}" height="${h}" alt="${alt}" decoding="async"></figure>`;
   }).join("");
 
-  // bolsa em 3D: N fatias do mesmo desenho ao longo do Z. As de fora perdem a alça e as pontas de baixo,
-  // então o corpo fica gordo e arredondado e a alça, fina. A lateral (perfil) é calculada da mesma regra.
+  // bolsa em 3D a partir da foto: N fatias da foto recortada ao longo do Z. As de fora perdem a alça e as pontas de baixo,
+  // então o corpo fica gordo e arredondado e a alça, fina. Cada fatia só mostra a foto na faixa em que fica na frente;
+  // por dentro é a mesma bolsa desfocada (cor média), para o perfil não virar riscos. A lateral segue a mesma regra.
   {
-    const U = 56 / 300;                 // vh por unidade do desenho (.giro tem 56vh para 300 unidades)
-    const T = 64, t = 16, N = 31;       // espessura do corpo e da alça, em unidades; número de fatias
+    const W = 556, H = 900;              // tamanho da foto recortada (img/bolsa-foto.png)
+    const U = 52 / H;                    // vh por px da foto (.giro tem 52vh de altura)
+    const T = 120, t = 36, N = 31;       // espessura do corpo e da alça, em px da foto; número de fatias
+    const ALCA = 300, CORPO = 705, ROUND = 50;   // onde o corpo começa a abrir, onde termina, quanto arredonda embaixo
     const fatia = a => (a <= t / 2 ? 0 : (a - t / 2) / (T / 2 - t / 2));
-    let h = "";
     const zk = k => -T / 2 + k * T / (N - 1);
-    const topoDe = k => { const a = Math.abs(zk(k)); return a <= t / 2 ? -10 : 98 + 70 * fatia(a) ** 1.6; };
+    const topoDe = k => { const a = Math.abs(zk(k)); return a <= t / 2 ? -20 : ALCA + 150 * fatia(a) ** 1.6; };
+    const img = (arq, extra = "") => `<image href="img/${arq}" width="${W}" height="${H}" ${extra}/>`;
+    let h = "";
     for (let k = 0; k < N; k++) {
       const z = zk(k), a = Math.abs(z), f = fatia(a);
       const topo = topoDe(k);
-      const meio = k === (N - 1) / 2;   // só a fatia do meio leva a franja
-      const fundo = meio ? 290 : a <= t / 2 ? 241 : 241 - 18 * f * f;
-      // a rede e as gotas só aparecem onde esta fatia é a mais de fora; nas de dentro, de perfil, viravam riscos
+      const meio = k === (N - 1) / 2;    // só a fatia do meio leva a alça de amarrar que fica pendurada
+      const fundo = meio ? H + 20 : a <= t / 2 ? CORPO : CORPO - ROUND * f * f;
       const fora = z > 0 ? k + 1 : k - 1;
-      const ate = fora < 0 || fora >= N ? 300 : topoDe(fora);
-      const det = ate - topo > 1 ? `<clipPath id="fb${k}"><rect x="-10" y="${(topo - 6).toFixed(1)}" width="220" height="${(ate - topo + 12).toFixed(1)}"/></clipPath>` : "";
-      // corte com borda macia (4 unidades para cada lado): os degraus entre fatias vizinhas se fundem
-      const o = y => Math.min(1, Math.max(0, (y + 10) / 300)).toFixed(4);
-      const grad = `<stop offset="${o(topo - 4)}" stop-color="#fff" stop-opacity="${topo < 0 ? 1 : 0}"/><stop offset="${o(topo + 4)}" stop-color="#fff"/><stop offset="${o(fundo - 4)}" stop-color="#fff"/><stop offset="${o(fundo + 4)}" stop-color="#fff" stop-opacity="${fundo > 280 ? 1 : 0}"/>`;
-      h += `<svg class="cam" viewBox="-10 -10 220 300" style="transform:translateZ(${(z * U).toFixed(3)}vh)"><defs><linearGradient id="fg${k}" x1="0" y1="-10" x2="0" y2="290" gradientUnits="userSpaceOnUse">${grad}</linearGradient><mask id="fm${k}" maskUnits="userSpaceOnUse" x="-10" y="-10" width="220" height="300"><rect x="-10" y="-10" width="220" height="300" fill="url(#fg${k})"/></mask>${det}</defs><g mask="url(#fm${k})" color="#2E6436">${meio ? '<use href="#franja"/>' : ""}<use href="#bolsa-base"/>${det ? `<use href="#bolsa-det" clip-path="url(#fb${k})"/>` : ""}<use href="#silueta" color="#06140A" opacity="${(0.2 * (1 - a / (T / 2))).toFixed(3)}"/></g></svg>`;
+      const ate = fora < 0 || fora >= N ? H + 20 : topoDe(fora);
+      const faixas = [];
+      if (ate - topo > 1) faixas.push([topo - 12, ate + 12]);
+      // embaixo o corpo arredonda: a faixa entre o fim da fatia de fora e o fim desta também fica na frente
+      const fundoDe = j => { const aj = Math.abs(zk(j)); return aj <= t / 2 ? CORPO : CORPO - ROUND * fatia(aj) ** 2; };
+      const fimFora = fora < 0 || fora >= N ? null : fundoDe(fora);
+      if (!meio && fimFora !== null && fundoDe(k) - fimFora > 0.5) faixas.push([fimFora - 12, fundoDe(k) + 12]);
+      if (meio) faixas.push([CORPO - 60, H + 20]);
+      const det = faixas.length ? `<clipPath id="fb${k}">${faixas.map(([y0, y1]) => `<rect x="-20" y="${y0.toFixed(1)}" width="${W + 40}" height="${(y1 - y0).toFixed(1)}"/>`).join("")}</clipPath>` : "";
+      const o = y => Math.min(1, Math.max(0, y / H)).toFixed(4);   // corte com borda macia de 10 px
+      const grad = `<stop offset="${o(topo - 10)}" stop-color="#fff" stop-opacity="${topo < 0 ? 1 : 0}"/><stop offset="${o(topo + 10)}" stop-color="#fff"/><stop offset="${o(fundo - 10)}" stop-color="#fff"/><stop offset="${o(fundo + 10)}" stop-color="#fff" stop-opacity="${fundo > H ? 1 : 0}"/>`;
+      h += `<svg class="cam" viewBox="0 0 ${W} ${H}" style="transform:translateZ(${(z * U).toFixed(3)}vh)"><defs><linearGradient id="fg${k}" x1="0" y1="0" x2="0" y2="${H}" gradientUnits="userSpaceOnUse">${grad}</linearGradient><mask id="fm${k}" maskUnits="userSpaceOnUse" x="-20" y="-20" width="${W + 40}" height="${H + 40}"><rect x="-20" y="-20" width="${W + 40}" height="${H + 40}" fill="url(#fg${k})"/></mask>${det}</defs><g mask="url(#fm${k})">${img("bolsa-miolo.png")}${det ? img("bolsa-foto.png", `clip-path="url(#fb${k})"`) : ""}${img("bolsa-sombra.png", `opacity="${(0.22 * (1 - a / (T / 2))).toFixed(3)}"`)}</g></svg>`;
     }
     const meia = y => {
-      if (y < 98) return (t / 2) * Math.min(1, Math.sqrt(Math.max(0, y - 4) / 6));
-      const f = Math.min(1, ((y - 98) / 70) ** (1 / 1.6), Math.sqrt(Math.max(0, 241 - y) / 18));
+      if (y < ALCA) return (t / 2) * Math.min(1, Math.sqrt(Math.max(0, y - 8) / 16));
+      const f = Math.min(1, ((y - ALCA) / 150) ** (1 / 1.6), Math.sqrt(Math.max(0, CORPO - y) / ROUND));
       return t / 2 + f * (T / 2 - t / 2);
     };
     const contorno = (y0, y1) => {
       const ys = [];
-      for (let y = y0; y <= y1; y += 2) ys.push(y);
+      for (let y = y0; y <= y1; y += 5) ys.push(y);
       return "M" + ys.map(y => `${meia(y).toFixed(1)},${y}`).join(" L") + " L" + ys.reverse().map(y => `${(-meia(y)).toFixed(1)},${y}`).join(" L") + "Z";
     };
-    // no meio: só o topo da alça e o corpo (no vão da alça não há nada no centro); os braços da alça ganham lateral própria
-    const centro = contorno(4, 32) + contorno(129, 240), braco = contorno(28, 138);
-    const fios = [150, 190, 226].map(y => `M${(-meia(y)).toFixed(1)},${y} Q0,${y + 6} ${meia(y).toFixed(1)},${y}`).join(" ");
-    const L = T + 4;
-    const lado = (d, tf, extra = "", origem = "50% 50%") => `<svg class="lado" viewBox="${-L / 2} -10 ${L} 300" style="width:${(L * U).toFixed(3)}vh;margin-left:${(-L * U / 2).toFixed(3)}vh;transform-origin:${origem};transform:${tf}"><path d="${d}" fill="url(#ladoLuz)"/><path d="${d}" fill="url(#trama)"/>${extra}</svg>`;
-    h += `<svg class="defs"><defs><linearGradient id="ladoLuz"><stop offset="0" stop-color="#1F4A26"/><stop offset=".5" stop-color="#34703D"/><stop offset="1" stop-color="#1F4A26"/></linearGradient></defs></svg>`;
-    const franja = "M-12,232 C-13,246 -14,256 -15,268 M-4,236 C-4,250 -5,260 -5,274 M5,236 C5,250 6,262 6,272 M13,232 C14,246 15,256 17,266";
-    // cada braço da alça vai do topo (perto do meio) até o corpo (mais aberto): a lateral dele acompanha essa inclinação
-    const braço = s => lado(braco, `translateX(${(s * 39 * U).toFixed(3)}vh) rotateZ(${-s * 16.8}deg) rotateY(90deg)`, "", `50% ${((77 + 10) / 3).toFixed(2)}%`);
-    h += lado(centro, "rotateY(90deg)", `<path d="${fios}" fill="none" stroke="#4A2A14" stroke-width="2.4" stroke-linecap="round" opacity=".9"/><path d="${franja}" fill="none" stroke="#4A2A14" stroke-width="1.6" stroke-linecap="round"/>`) + [-1, 1].map(s => braço(s)).join("");
+    const L = T + 10;
+    const lado = (d, cor, tf, extra = "", origem = "50% 50%") => `<svg class="lado" viewBox="${-L / 2} 0 ${L} ${H}" style="width:${(L * U).toFixed(3)}vh;margin-left:${(-L * U / 2).toFixed(3)}vh;transform-origin:${origem};transform:${tf}"><path d="${d}" fill="url(#${cor})"/><path d="${d}" fill="url(#trama)"/>${extra}</svg>`;
+    h += `<svg class="defs"><defs><linearGradient id="ladoVerde"><stop offset="0" stop-color="#173F20"/><stop offset=".5" stop-color="#2A6233"/><stop offset="1" stop-color="#173F20"/></linearGradient><linearGradient id="ladoFerrugem"><stop offset="0" stop-color="#6E2F14"/><stop offset=".5" stop-color="#B0552A"/><stop offset="1" stop-color="#6E2F14"/></linearGradient></defs></svg>`;
+    // no meio: o topo da alça e o corpo (no vão da alça não há nada no centro); os braços da alça ganham lateral própria, inclinada como na foto
+    const centro = contorno(10, 80), corpo = contorno(375, CORPO);
+    const rede = [430, 500, 570, 640].map(y => `M${(-meia(y)).toFixed(1)},${y} Q0,${y + 14} ${meia(y).toFixed(1)},${y}`).join(" ");
+    const braco = contorno(82, 332), origem = `50% ${(207 / H * 100).toFixed(2)}%`;
+    const braço = (x, ang) => lado(braco, "ladoFerrugem", `translateX(${((x - W / 2) * U).toFixed(3)}vh) rotateZ(${ang}deg) rotateY(90deg)`, "", origem);
+    h += lado(centro, "ladoFerrugem", "rotateY(90deg)")
+       + lado(corpo, "ladoVerde", "rotateY(90deg)", `<path d="${rede}" fill="none" stroke="#A44F26" stroke-width="7" stroke-linecap="round"/><path d="M-4,${CORPO - 10} C-6,760 -2,820 -8,880" fill="none" stroke="#1F5A2C" stroke-width="12" stroke-linecap="round"/>`)
+       + braço(175, 18.4) + braço(392, -19.7);
     document.getElementById("giro").innerHTML = h;
   }
 
