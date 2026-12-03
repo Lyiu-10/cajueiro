@@ -5,26 +5,31 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caju, a bolsa do maior cajueiro do mundo</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-40 -105 80 110'%3E%3Cpath d='M0,0 C18,-10 34,-45 30,-75 C27,-95 12,-102 0,-100 C-12,-102 -27,-95 -30,-75 C-34,-45 -18,-10 0,0Z' fill='%2356843A'/%3E%3C/svg%3E">
-<link rel="preload" href="fontes/young-serif.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fontes/literata.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/caju.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fontes/aharoni-clm-book.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="img/logo-0.png" as="image">
 <style>
 /* VOICE   ocasião: apresentação calma de uma peça artesanal; muito branco, uma coisa por tela
    IDEA    um passeio pelo cajueiro, na ordem da apresentação: o cajueiro, a ideia, o processo e a bolsa
    PICTURE fotos reais pequenas e espalhadas, com o mesmo tratamento quente; a bolsa pendurada no galho como fruta
    COLOUR  branco puro; tinta marrom de casca; verde do tecido; laranja da logo como destaque
-   TYPE    logo do grupo no nome; Young Serif nos títulos e Literata no texto, servidas pelo próprio site
+   TYPE    logo do grupo no nome; fonte Caju (desenhada pela Ayslla) nos títulos e no Obrigado; Aharoni CLM no texto
    LAYOUT  só desktop: cada cena fica presa na tela enquanto o scroll monta; figura no centro, texto nas laterais */
-@font-face{font-family:"Young Serif";src:url(fontes/young-serif.woff2) format("woff2");font-weight:400;font-display:block}
-@font-face{font-family:"Literata";src:url(fontes/literata.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{color-scheme:light;--bg:#fff;--ink:#2E1D12;--suave:#6E5848;--casca:#6B4226;--caju:#D74711;--ease:cubic-bezier(.22,.61,.36,1);--disp:"Young Serif",Georgia,serif;--sombra:0 1px 2px rgba(46,29,18,.22),0 14px 24px -12px rgba(46,29,18,.4)}
+/* Caju: a fonte desenhada pela Ayslla (letras que faltavam completadas no mesmo estilo); só em título e no Obrigado.
+   Aharoni CLM (Culmus, GPL com exceção para fontes): ganhou os acentos do português, que não tinha. */
+@font-face{font-family:"Caju";src:url(fontes/caju.woff) format("woff");font-display:block}
+@font-face{font-family:"Aharoni CLM";src:url(fontes/aharoni-clm-book.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0000-002F,U+003A-00FF,U+2013-2026}
+/* os números da Aharoni CLM vêm de outra fonte, menores e mais grossos; os da Didact Gothic (OFL) têm o mesmo desenho geométrico */
+@font-face{font-family:"Aharoni CLM";src:url(fontes/didact-gothic-latin.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0030-0039}
+:root{color-scheme:light;--bg:#fff;--ink:#2E1D12;--suave:#6E5848;--casca:#6B4226;--caju:#D74711;--ease:cubic-bezier(.22,.61,.36,1);--disp:"Caju","Aharoni CLM",sans-serif;--texto:"Aharoni CLM","Century Gothic",sans-serif;--sombra:0 1px 2px rgba(46,29,18,.22),0 14px 24px -12px rgba(46,29,18,.4)}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 html.lenis,html.lenis body{height:auto}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(17px,1.32vw,21px)/1.6 "Literata",Georgia,serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 clamp(18px,1.36vw,22px)/1.6 var(--texto);overflow-x:clip}
 ::selection{background:#F6D3B4;color:var(--ink)}
-h1,h2,.lead,.obrigado{font-family:var(--disp);font-weight:400;letter-spacing:-.015em;margin:0}
-h2{font-size:clamp(24px,1.95vw,32px);line-height:1.1;margin-bottom:.5em;color:var(--casca)}
+h1,h2,.obrigado{font-family:var(--disp);font-weight:400;margin:0}
+.lead{font-weight:400;margin:0}
+h2{font-size:clamp(32px,2.7vw,44px);line-height:1.2;text-wrap:balance;margin-bottom:.45em;color:var(--caju);letter-spacing:.01em}
 p{margin:0 0 1em}
 img{display:block;max-width:100%;height:auto}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -52,7 +57,7 @@ img{display:block;max-width:100%;height:auto}
 .p img{width:100%;height:100%;transition:translate .35s var(--ease)}
 .p:hover img{translate:0 -5%}
 .a-texto{max-width:32em}
-.lead{font-size:clamp(26px,2.2vw,36px);line-height:1.15;margin-bottom:.7em}
+.lead{font-size:clamp(26px,2.1vw,34px);line-height:1.2;margin-bottom:.7em;color:var(--casca)}
 .dica{display:none;position:absolute;left:50%;bottom:5vh;translate:-50% 0;width:20px}
 .dica svg{display:block;width:100%;overflow:visible}
 
@@ -95,7 +100,7 @@ img{display:block;max-width:100%;height:auto}
 .sombra{width:52%;height:16px;margin:.5vh auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(46,29,18,.22),transparent)}
 .d-info{text-align:center;max-width:27em}
 .d-info p{margin:0}
-.d-logo{height:9vh;width:auto;margin:0 auto 1vh}
+.d-logo{height:9vh;width:auto;margin:0 auto 2.6vh}
 .etiqueta{position:absolute;right:7vw;bottom:13vh;padding:16px 24px 16px 34px;background:#F5EBDD;font-size:16px;line-height:1.75;rotate:3deg;box-shadow:0 1px 2px rgba(46,29,18,.2),0 10px 18px -10px rgba(46,29,18,.35)}
 .etiqueta::before{content:"";position:absolute;inset:6px;border:1.5px dashed rgba(107,66,38,.45);pointer-events:none}
 .etiqueta::after{content:"";position:absolute;left:12px;top:50%;width:9px;height:9px;translate:0 -50%;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 2px rgba(107,66,38,.55)}
@@ -331,7 +336,7 @@ html:not(.pronto) #inicio .canto use{opacity:0}
           <g transform="translate(442,105) scale(.58)"><g class="pend p3" color="#285A30"><use href="#bolsa-arte"/></g></g>
         </svg>
         <div class="b-txt dir">
-          <h2>Do cajueiro para a bolsa</h2>
+          <h2>Do cajueiro à bolsa</h2>
           <p>O tecido verde é a copa vista de cima. As tiras de crochê marrom são os galhos, e as miçangas laranja, os cajus.</p>
           <p>O crochê vem do artesanato potiguar, forte no Seridó.</p>
         </div>
